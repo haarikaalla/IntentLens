@@ -1,0 +1,141 @@
+{
+  "60": {
+    "total_assets": 1065,
+    "already_local_assets": 7,
+    "new_assets": 1058,
+    "total_media_bytes": 3409975045,
+    "additional_download_bytes": 3334846545,
+    "annotation_status": {
+      "unverified": 1910,
+      "eligible": 37
+    },
+    "clip_nominal_hours": 6.221616944444445,
+    "full_annotation_horizon_hours_lower_bound": 9.55574111111111,
+    "network_hours_at_0.2_MBps": 4.6317313125,
+    "network_hours_at_0.5_MBps": 1.852692525,
+    "network_hours_at_1_MBps": 0.9263462625,
+    "decode_scenario_minutes": [
+      21.96723482234391,
+      60.27098417950085
+    ],
+    "rgb_cache_uncompressed_upper_bytes": 6890323968,
+    "example_768d_float32_feature_bytes": 47849472,
+    "conservative_new_workspace_GB": 13
+  },
+  "60_balanced": {
+    "total_assets": 1068,
+    "already_local_assets": 7,
+    "new_assets": 1061,
+    "total_media_bytes": 3414409185,
+    "additional_download_bytes": 3339280685,
+    "annotation_status": {
+      "unverified": 1913,
+      "eligible": 37
+    },
+    "clip_nominal_hours": 6.234969444444445,
+    "full_annotation_horizon_hours_lower_bound": 9.55574111111111,
+    "network_hours_at_0.2_MBps": 4.6378898402777775,
+    "network_hours_at_0.5_MBps": 1.8551559361111112,
+    "network_hours_at_1_MBps": 0.9275779680555556,
+    "decode_scenario_minutes": [
+      21.985825862867458,
+      60.30275164351944
+    ],
+    "rgb_cache_uncompressed_upper_bytes": 6900940800,
+    "example_768d_float32_feature_bytes": 47923200,
+    "conservative_new_workspace_GB": 13
+  },
+  "70": {
+    "total_assets": 1194,
+    "already_local_assets": 8,
+    "new_assets": 1186,
+    "total_media_bytes": 4472434327,
+    "additional_download_bytes": 4396370173,
+    "annotation_status": {
+      "unverified": 2266,
+      "eligible": 38
+    },
+    "clip_nominal_hours": 6.93616638888889,
+    "full_annotation_horizon_hours_lower_bound": 12.45062861111111,
+    "network_hours_at_0.2_MBps": 6.106069684722223,
+    "network_hours_at_0.5_MBps": 2.442427873888889,
+    "network_hours_at_1_MBps": 1.2212139369444446,
+    "decode_scenario_minutes": [
+      26.992749782190756,
+      75.7456812590147
+    ],
+    "rgb_cache_uncompressed_upper_bytes": 8153726976,
+    "example_768d_float32_feature_bytes": 56623104,
+    "conservative_new_workspace_GB": 16
+  },
+  "80": {
+    "total_assets": 1340,
+    "already_local_assets": 10,
+    "new_assets": 1330,
+    "total_media_bytes": 5674229126,
+    "additional_download_bytes": 5439894133,
+    "annotation_status": {
+      "unverified": 2546,
+      "eligible": 87
+    },
+    "clip_nominal_hours": 7.773185277777779,
+    "full_annotation_horizon_hours_lower_bound": 15.216465277777779,
+    "network_hours_at_0.2_MBps": 7.555408518055556,
+    "network_hours_at_0.5_MBps": 3.022163407222222,
+    "network_hours_at_1_MBps": 1.511081703611111,
+    "decode_scenario_minutes": [
+      32.009101299421275,
+      90.8976903221116
+    ],
+    "rgb_cache_uncompressed_upper_bytes": 9318039552,
+    "example_768d_float32_feature_bytes": 64708608,
+    "conservative_new_workspace_GB": 19
+  },
+  "100": {
+    "total_assets": 1574,
+    "already_local_assets": 12,
+    "new_assets": 1562,
+    "total_media_bytes": 9954881061,
+    "additional_download_bytes": 9578647609,
+    "annotation_status": {
+      "unverified": 3285,
+      "eligible": 116
+    },
+    "clip_nominal_hours": 9.117440277777778,
+    "full_annotation_horizon_hours_lower_bound": 23.96063611111111,
+    "network_hours_at_0.2_MBps": 13.303677234722223,
+    "network_hours_at_0.5_MBps": 5.321470893888889,
+    "network_hours_at_1_MBps": 2.6607354469444444,
+    "decode_scenario_minutes": [
+      46.05548463484912,
+      135.70307036219367
+    ],
+    "rgb_cache_uncompressed_upper_bytes": 12035948544,
+    "example_768d_float32_feature_bytes": 83582976,
+    "conservative_new_workspace_GB": 28
+  },
+  "full_release": {
+    "assets": 2264,
+    "media_bytes": 22447576924,
+    "new_assets": 2220,
+    "additional_download_bytes": 21770243891,
+    "annotation_rows_before_media_exclusions": 4022,
+    "rgb_cache_uncompressed_upper_bytes": 14233632768,
+    "decode_scenario_minutes": [
+      54.4941118192489,
+      156.87653683671624
+    ]
+  },
+  "measurement_basis": {
+    "full_decode_realtime_multipliers": [
+      25.776297373391017,
+      40.72343618876968,
+      25.21919910040182,
+      43.09333837367913
+    ],
+    "local_benchmark_note": "Four already-cached full recordings, CPU, one decoder thread; workloads vary, not a runtime guarantee",
+    "pilot_end_to_end_MBps": 0.5356667492945835,
+    "free_disk_bytes_at_report": 844046274560,
+    "decode_scenario_assumption": "full durations from 1x to 2x last annotated endpoint plus clip durations, divided by observed fastest/slowest real-time decode factor; unknown tails can exceed this bracket; frame conversion, PNG writing and retries excluded"
+  }
+}

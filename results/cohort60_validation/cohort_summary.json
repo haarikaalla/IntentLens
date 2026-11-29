@@ -1,0 +1,646 @@
+{
+  "scope": "Approved 60-recording media and interval validation only; no training or final split freeze",
+  "candidate_rows": 1950,
+  "accepted_rows": 853,
+  "excluded_rows": 1097,
+  "accepted_recordings": 59,
+  "accepted_assets": 167,
+  "accepted_unique_intervals": 811,
+  "accepted_tasks": {
+    "behaviour": 424,
+    "intent": 248,
+    "help": 181
+  },
+  "exclusion_reasons": {
+    "incomplete_interval_coverage": 1065,
+    "no_video_stream": 16,
+    "insufficient_frames": 16
+  },
+  "splits": {
+    "train": {
+      "recordings": 20,
+      "applications": {
+        "Canva": 2,
+        "CapCut": 2,
+        "Excel": 2,
+        "Figma": 2,
+        "GIMP": 2,
+        "Google_Sheets": 2,
+        "Google_Slides": 2,
+        "Photoshop": 2,
+        "PowerPoint": 2,
+        "Premiere_Pro": 2
+      },
+      "sources": {
+        "clip": 15,
+        "full": 5
+      },
+      "behaviour": {
+        "Task Understanding and Preparation": 13,
+        "Ideation and Planning": 17,
+        "Exploration and Decision-Making": 12,
+        "Performing Actions": 12,
+        "Frustration": 11,
+        "Debugging": 14,
+        "Seeking External Help": 17,
+        "Waiting and Monitoring": 5,
+        "Assessment": 11
+      },
+      "intent_rows": 63,
+      "intent_answer_positions": {
+        "C": 17,
+        "B": 14,
+        "A": 10,
+        "D": 22
+      },
+      "help": {
+        "0": 18,
+        "1": 21
+      },
+      "help_recordings": {
+        "0": 8,
+        "1": 11
+      },
+      "behaviour_recordings": {
+        "Task Understanding and Preparation": 9,
+        "Ideation and Planning": 12,
+        "Exploration and Decision-Making": 10,
+        "Performing Actions": 10,
+        "Frustration": 9,
+        "Debugging": 13,
+        "Seeking External Help": 9,
+        "Waiting and Monitoring": 4,
+        "Assessment": 9
+      },
+      "help_types": {
+        "2_implicit": 13,
+        "3_no_help": 18,
+        "1_explicit": 8
+      }
+    },
+    "validation": {
+      "recordings": 10,
+      "applications": {
+        "Canva": 1,
+        "CapCut": 1,
+        "Excel": 1,
+        "Figma": 1,
+        "GIMP": 1,
+        "Google_Sheets": 1,
+        "Google_Slides": 1,
+        "Photoshop": 1,
+        "PowerPoint": 1,
+        "Premiere_Pro": 1
+      },
+      "sources": {
+        "clip": 5,
+        "full": 5
+      },
+      "behaviour": {
+        "Task Understanding and Preparation": 11,
+        "Ideation and Planning": 10,
+        "Exploration and Decision-Making": 9,
+        "Performing Actions": 14,
+        "Frustration": 12,
+        "Debugging": 9,
+        "Seeking External Help": 11,
+        "Waiting and Monitoring": 12,
+        "Assessment": 12
+      },
+      "intent_rows": 56,
+      "intent_answer_positions": {
+        "A": 11,
+        "C": 12,
+        "D": 18,
+        "B": 15
+      },
+      "help": {
+        "0": 15,
+        "1": 29
+      },
+      "help_recordings": {
+        "0": 5,
+        "1": 6
+      },
+      "behaviour_recordings": {
+        "Task Understanding and Preparation": 7,
+        "Ideation and Planning": 7,
+        "Exploration and Decision-Making": 6,
+        "Performing Actions": 9,
+        "Frustration": 7,
+        "Debugging": 7,
+        "Seeking External Help": 4,
+        "Waiting and Monitoring": 5,
+        "Assessment": 8
+      },
+      "help_types": {
+        "2_implicit": 18,
+        "1_explicit": 11,
+        "3_no_help": 15
+      }
+    },
+    "calibration": {
+      "recordings": 10,
+      "applications": {
+        "Canva": 1,
+        "CapCut": 1,
+        "Excel": 1,
+        "Figma": 1,
+        "GIMP": 1,
+        "Google_Sheets": 1,
+        "Google_Slides": 1,
+        "Photoshop": 1,
+        "PowerPoint": 1,
+        "Premiere_Pro": 1
+      },
+      "sources": {
+        "clip": 5,
+        "full": 5
+      },
+      "behaviour": {
+        "Task Understanding and Preparation": 11,
+        "Ideation and Planning": 10,
+        "Exploration and Decision-Making": 10,
+        "Performing Actions": 9,
+        "Frustration": 11,
+        "Debugging": 13,
+        "Seeking External Help": 3,
+        "Waiting and Monitoring": 17,
+        "Assessment": 8
+      },
+      "intent_rows": 59,
+      "intent_answer_positions": {
+        "C": 17,
+        "A": 13,
+        "B": 21,
+        "D": 8
+      },
+      "help": {
+        "0": 16,
+        "1": 34
+      },
+      "help_recordings": {
+        "0": 6,
+        "1": 6
+      },
+      "behaviour_recordings": {
+        "Task Understanding and Preparation": 7,
+        "Ideation and Planning": 7,
+        "Exploration and Decision-Making": 6,
+        "Performing Actions": 6,
+        "Frustration": 8,
+        "Debugging": 9,
+        "Seeking External Help": 2,
+        "Waiting and Monitoring": 3,
+        "Assessment": 5
+      },
+      "help_types": {
+        "2_implicit": 31,
+        "3_no_help": 16,
+        "1_explicit": 3
+      }
+    },
+    "test": {
+      "recordings": 20,
+      "applications": {
+        "Canva": 2,
+        "CapCut": 2,
+        "Excel": 2,
+        "Figma": 2,
+        "GIMP": 2,
+        "Google_Sheets": 2,
+        "Google_Slides": 2,
+        "Photoshop": 2,
+        "PowerPoint": 2,
+        "Premiere_Pro": 2
+      },
+      "sources": {
+        "clip": 15,
+        "full": 5
+      },
+      "behaviour": {
+        "Task Understanding and Preparation": 10,
+        "Ideation and Planning": 13,
+        "Exploration and Decision-Making": 14,
+        "Performing Actions": 15,
+        "Frustration": 14,
+        "Debugging": 13,
+        "Seeking External Help": 17,
+        "Waiting and Monitoring": 13,
+        "Assessment": 11
+      },
+      "intent_rows": 70,
+      "intent_answer_positions": {
+        "D": 11,
+        "C": 21,
+        "B": 16,
+        "A": 22
+      },
+      "help": {
+        "0": 19,
+        "1": 29
+      },
+      "help_recordings": {
+        "0": 8,
+        "1": 8
+      },
+      "behaviour_recordings": {
+        "Task Understanding and Preparation": 8,
+        "Ideation and Planning": 10,
+        "Exploration and Decision-Making": 10,
+        "Performing Actions": 11,
+        "Frustration": 10,
+        "Debugging": 8,
+        "Seeking External Help": 10,
+        "Waiting and Monitoring": 7,
+        "Assessment": 6
+      },
+      "help_types": {
+        "3_no_help": 19,
+        "2_implicit": 15,
+        "1_explicit": 14
+      }
+    }
+  },
+  "support_gate_failures": [
+    [
+      "train",
+      "Task Understanding and Preparation",
+      13,
+      30
+    ],
+    [
+      "train",
+      "Ideation and Planning",
+      17,
+      30
+    ],
+    [
+      "train",
+      "Exploration and Decision-Making",
+      12,
+      30
+    ],
+    [
+      "train",
+      "Performing Actions",
+      12,
+      30
+    ],
+    [
+      "train",
+      "Frustration",
+      11,
+      30
+    ],
+    [
+      "train",
+      "Debugging",
+      14,
+      30
+    ],
+    [
+      "train",
+      "Seeking External Help",
+      17,
+      30
+    ],
+    [
+      "train",
+      "Waiting and Monitoring",
+      5,
+      30
+    ],
+    [
+      "train",
+      "Assessment",
+      11,
+      30
+    ],
+    [
+      "train",
+      "intent",
+      63,
+      80
+    ],
+    [
+      "train",
+      "help_0",
+      18,
+      60
+    ],
+    [
+      "train",
+      "help_1",
+      21,
+      60
+    ],
+    [
+      "train",
+      "help_groups_0",
+      8,
+      10
+    ],
+    [
+      "validation",
+      "help_0",
+      15,
+      20
+    ],
+    [
+      "calibration",
+      "Seeking External Help",
+      3,
+      8
+    ],
+    [
+      "calibration",
+      "help_0",
+      16,
+      30
+    ],
+    [
+      "test",
+      "Task Understanding and Preparation",
+      10,
+      15
+    ],
+    [
+      "test",
+      "Ideation and Planning",
+      13,
+      15
+    ],
+    [
+      "test",
+      "Exploration and Decision-Making",
+      14,
+      15
+    ],
+    [
+      "test",
+      "Frustration",
+      14,
+      15
+    ],
+    [
+      "test",
+      "Debugging",
+      13,
+      15
+    ],
+    [
+      "test",
+      "Waiting and Monitoring",
+      13,
+      15
+    ],
+    [
+      "test",
+      "Assessment",
+      11,
+      15
+    ],
+    [
+      "test",
+      "intent",
+      70,
+      80
+    ],
+    [
+      "test",
+      "help_0",
+      19,
+      50
+    ],
+    [
+      "test",
+      "help_1",
+      29,
+      50
+    ],
+    [
+      "test",
+      "help_groups_0",
+      8,
+      10
+    ],
+    [
+      "test",
+      "help_groups_1",
+      8,
+      10
+    ]
+  ],
+  "support_gates_passed": false,
+  "applications": {
+    "Canva": {
+      "accepted": 27,
+      "excluded": 137,
+      "tasks": {
+        "behaviour": 18,
+        "intent": 4,
+        "help": 5
+      },
+      "help_labels": {
+        "1": 3,
+        "0": 2
+      }
+    },
+    "CapCut": {
+      "accepted": 51,
+      "excluded": 150,
+      "tasks": {
+        "behaviour": 28,
+        "intent": 17,
+        "help": 6
+      },
+      "help_labels": {
+        "1": 2,
+        "0": 4
+      }
+    },
+    "Excel": {
+      "accepted": 52,
+      "excluded": 136,
+      "tasks": {
+        "behaviour": 29,
+        "intent": 9,
+        "help": 14
+      },
+      "help_labels": {
+        "1": 9,
+        "0": 5
+      }
+    },
+    "Figma": {
+      "accepted": 98,
+      "excluded": 94,
+      "tasks": {
+        "behaviour": 50,
+        "intent": 33,
+        "help": 15
+      },
+      "help_labels": {
+        "1": 6,
+        "0": 9
+      }
+    },
+    "GIMP": {
+      "accepted": 93,
+      "excluded": 149,
+      "tasks": {
+        "behaviour": 43,
+        "intent": 18,
+        "help": 32
+      },
+      "help_labels": {
+        "0": 4,
+        "1": 28
+      }
+    },
+    "Google_Sheets": {
+      "accepted": 83,
+      "excluded": 60,
+      "tasks": {
+        "behaviour": 45,
+        "intent": 21,
+        "help": 17
+      },
+      "help_labels": {
+        "0": 10,
+        "1": 7
+      }
+    },
+    "Google_Slides": {
+      "accepted": 63,
+      "excluded": 151,
+      "tasks": {
+        "behaviour": 35,
+        "intent": 16,
+        "help": 12
+      },
+      "help_labels": {
+        "1": 9,
+        "0": 3
+      }
+    },
+    "Photoshop": {
+      "accepted": 67,
+      "excluded": 166,
+      "tasks": {
+        "behaviour": 38,
+        "intent": 18,
+        "help": 11
+      },
+      "help_labels": {
+        "0": 4,
+        "1": 7
+      }
+    },
+    "PowerPoint": {
+      "accepted": 177,
+      "excluded": 31,
+      "tasks": {
+        "behaviour": 79,
+        "intent": 61,
+        "help": 37
+      },
+      "help_labels": {
+        "1": 22,
+        "0": 15
+      }
+    },
+    "Premiere_Pro": {
+      "accepted": 142,
+      "excluded": 23,
+      "tasks": {
+        "behaviour": 59,
+        "intent": 51,
+        "help": 32
+      },
+      "help_labels": {
+        "1": 20,
+        "0": 12
+      }
+    }
+  },
+  "source_types": {
+    "full": {
+      "accepted": 682,
+      "excluded": 0
+    },
+    "clip": {
+      "accepted": 171,
+      "excluded": 1097
+    }
+  },
+  "class_eligibility": {
+    "behaviour": {
+      "0": {
+        "accepted": 45,
+        "excluded": 56
+      },
+      "1": {
+        "accepted": 50,
+        "excluded": 46
+      },
+      "2": {
+        "accepted": 45,
+        "excluded": 53
+      },
+      "3": {
+        "accepted": 50,
+        "excluded": 52
+      },
+      "4": {
+        "accepted": 48,
+        "excluded": 55
+      },
+      "5": {
+        "accepted": 49,
+        "excluded": 46
+      },
+      "6": {
+        "accepted": 48,
+        "excluded": 47
+      },
+      "7": {
+        "accepted": 47,
+        "excluded": 56
+      },
+      "8": {
+        "accepted": 42,
+        "excluded": 57
+      }
+    },
+    "intent": {
+      "0": {
+        "accepted": 56,
+        "excluded": 80
+      },
+      "1": {
+        "accepted": 66,
+        "excluded": 96
+      },
+      "2": {
+        "accepted": 67,
+        "excluded": 101
+      },
+      "3": {
+        "accepted": 59,
+        "excluded": 78
+      }
+    },
+    "help": {
+      "0": {
+        "accepted": 68,
+        "excluded": 101
+      },
+      "1": {
+        "accepted": 113,
+        "excluded": 173
+      }
+    }
+  }
+}

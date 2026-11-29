@@ -1,0 +1,1 @@
+{"missed_help":1.0,"false_intervention_grid":[0.25,0.5,1,2,4],"question_cost_grid":[0.05,0.1,0.25,0.5],"response_probability_grid":[0,0.5,1],"clarification":"scenario only; no observed intervention outcomes"}

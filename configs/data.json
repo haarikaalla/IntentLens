@@ -1,0 +1,27 @@
+{
+  "dataset_revision": "783caa868dc3a929ef99702731a1e0b27add48f1",
+  "seed": 2026,
+  "frames_per_sequence": 8,
+  "max_endpoint_gap_seconds": 0.5,
+  "containment_tolerance_seconds": 0.002,
+  "split_ratios": {
+    "train": 0.6,
+    "validation": 0.15,
+    "calibration": 0.1,
+    "test": 0.15
+  },
+  "grouping": "recording",
+  "stratify_groups_by": "application",
+  "alias_policy": "quarantine_unverified",
+  "audio_inputs": false,
+  "transcript_inputs": false,
+  "ocr_inputs": false,
+  "frame_cache_size": [
+    384,
+    384
+  ],
+  "frame_resize": "preserve aspect ratio, black letterbox",
+  "normalization": "RGB uint8 cache; pretrained encoder processor applies normalization in Phase 4",
+  "scope": "pilot",
+  "group_splits_status": "Candidate recording assignments; pilot label support is not sufficient for final benchmark claims"
+}

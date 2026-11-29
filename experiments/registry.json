@@ -1,0 +1,74 @@
+[
+  {
+    "configuration": "last_multitask_2026.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "last_multitask_2027.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "last_multitask_2028.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "last_help_2026.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "last_help_2027.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "last_help_2028.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "mean_multitask_2026.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "mean_multitask_2027.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "mean_multitask_2028.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "mean_help_2026.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "mean_help_2027.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "mean_help_2028.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "transformer_multitask_2026.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "transformer_multitask_2027.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "transformer_multitask_2028.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "transformer_help_2026.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "transformer_help_2027.json",
+    "status": "not_run_cohort_support_failed"
+  },
+  {
+    "configuration": "transformer_help_2028.json",
+    "status": "not_run_cohort_support_failed"
+  }
+]

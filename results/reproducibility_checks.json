@@ -1,0 +1,9 @@
+{
+  "selection_reproduced_byte_for_byte": true,
+  "selection_sha256": "7b356e3bda09aa7089580d24563f28e66200b02ff29e0f796e59d1aeabecd209",
+  "samples.jsonl_reproduced_byte_for_byte": true,
+  "recording_splits.json_reproduced_byte_for_byte": true,
+  "exclusions.jsonl_reproduced_byte_for_byte": true,
+  "corrections.jsonl_reproduced_byte_for_byte": true,
+  "summary.json_reproduced_byte_for_byte": true
+}

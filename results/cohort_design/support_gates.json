@@ -1,0 +1,26 @@
+{
+  "train": {
+    "behaviour": 30,
+    "intent": 80,
+    "help": 60,
+    "help_groups": 10
+  },
+  "validation": {
+    "behaviour": 8,
+    "intent": 40,
+    "help": 20,
+    "help_groups": 5
+  },
+  "calibration": {
+    "behaviour": 8,
+    "intent": 40,
+    "help": 30,
+    "help_groups": 5
+  },
+  "test": {
+    "behaviour": 15,
+    "intent": 80,
+    "help": 50,
+    "help_groups": 10
+  }
+}

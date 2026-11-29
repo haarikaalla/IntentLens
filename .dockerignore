@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+*.egg-info
+data/splits
+work
+*.mp4
+*.pt
+*.npz
+.env

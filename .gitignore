@@ -1,0 +1,43 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+*.mp4
+*.partial
+*.times
+*.pt
+*.pth
+*.npz
+*.safetensors
+*.ckpt
+*.log
+mlruns/
+data/annotations/
+data/processed/
+!data/processed/.gitkeep
+data/splits/
+
+# GUIDE media locations, row-level annotations, recording IDs, candidate texts,
+# and per-asset receipts remain local under the dataset access conditions.
+results/pilot_selection.json
+results/pilot_media_validation.json
+results/pilot_file_audit.csv
+results/artifact_hashes.json
+results/plots/*.svg
+results/cohort_design/
+results/cohort60_validation/media_validation.json
+results/cohort60_validation/*.log
+results/cohort60_validation/acquisition_config.json
+results/cohort60_validation/interrupted_progress.json
+results/cohort60_validation/progress.json
+results/cohort60_validation/resume.log
+
+# Public aggregate/protocol artifacts are safe to publish.
+!results/cohort_design/
+results/cohort_design/*
+!results/cohort_design/expanded_cohort_proposal.md
+!results/cohort_design/evaluation_protocol_proposed.md
+!results/cohort_design/support_gates.json
+!results/cohort_design/resource_estimates.json
+!results/cohort_design/design_integrity_checks.json
+!results/cohort_design/reproducibility_checks.json

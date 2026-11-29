@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "unique_sample_ids": true,
+    "no_accepted_excluded_overlap": true,
+    "one_split_per_recording": true,
+    "assignments_match_manifest": true,
+    "eight_distinct_times": true,
+    "no_frames_outside_annotation": true,
+    "no_duplicate_binary_help_intervals": true,
+    "no_transcript_or_audio_fields": true,
+    "no_intent_options_in_help_inputs": true,
+    "accepted_nonempty": true,
+    "frame_manifest_covers_samples": true,
+    "frame_manifest_times_match_samples": true,
+    "all_images_valid_rgb": true
+  },
+  "all_passed": true,
+  "samples_checked": 853,
+  "scope": "approved_cohort60_validation; no participant-independence claim"
+}

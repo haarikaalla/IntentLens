@@ -1,0 +1,225 @@
+{
+  "scope": "40-clip pilot; descriptive only, no full-dataset failure-rate estimate",
+  "selected_clips": 40,
+  "recordings": 38,
+  "bytes": 341394353,
+  "successful_video_streams": 40,
+  "media_reasons": {
+    "ok": 40
+  },
+  "accepted_samples": 14,
+  "accepted_clips": 12,
+  "accepted_recordings": 12,
+  "exclusion_reasons": {
+    "outside_pilot": 3977,
+    "missing_recording_media": 28,
+    "no_eligible_visual_sequence": 31,
+    "unverified_recording_alias": 13,
+    "duplicate_binary_help_interval": 2
+  },
+  "visual_exclusion_details": {
+    "incomplete_interval_coverage": 31
+  },
+  "applications": {
+    "Canva": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        8.399999999999977,
+        26.545000000000016
+      ],
+      "accepted_rows": 3
+    },
+    "CapCut": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        12.846000000000004,
+        28.569999999999936
+      ],
+      "accepted_rows": 2
+    },
+    "Excel": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        6.430000000000007,
+        28.113
+      ],
+      "accepted_rows": 0
+    },
+    "Figma": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        3.569999999999993,
+        29.598000000000184
+      ],
+      "accepted_rows": 2
+    },
+    "GIMP": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        10.485000000000014,
+        29.986999999999966
+      ],
+      "accepted_rows": 2
+    },
+    "Google_Sheets": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        5.0,
+        29.14300000000003
+      ],
+      "accepted_rows": 2
+    },
+    "Google_Slides": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        13.5,
+        29.041000000000167
+      ],
+      "accepted_rows": 0
+    },
+    "Photoshop": {
+      "selected": 4,
+      "recordings": 4,
+      "decoded": 4,
+      "duration_range": [
+        14.911000000000058,
+        27.017000000000053
+      ],
+      "accepted_rows": 2
+    },
+    "PowerPoint": {
+      "selected": 4,
+      "recordings": 3,
+      "decoded": 4,
+      "duration_range": [
+        8.5,
+        29.464
+      ],
+      "accepted_rows": 1
+    },
+    "Premiere_Pro": {
+      "selected": 4,
+      "recordings": 3,
+      "decoded": 4,
+      "duration_range": [
+        15.799999999999955,
+        27.99600000000001
+      ],
+      "accepted_rows": 0
+    }
+  },
+  "candidate_split_summary": {
+    "behaviour": {
+      "train": {
+        "samples": 5,
+        "recordings": 5,
+        "labels": {
+          "0": 1,
+          "2": 1,
+          "4": 1,
+          "7": 1,
+          "8": 1
+        }
+      },
+      "validation": {
+        "samples": 1,
+        "recordings": 1,
+        "labels": {
+          "5": 1
+        }
+      },
+      "calibration": {
+        "samples": 0,
+        "recordings": 0,
+        "labels": {}
+      },
+      "test": {
+        "samples": 1,
+        "recordings": 1,
+        "labels": {
+          "2": 1
+        }
+      }
+    },
+    "intent": {
+      "train": {
+        "samples": 4,
+        "recordings": 4,
+        "labels": {
+          "2": 1,
+          "1": 1,
+          "0": 2
+        }
+      },
+      "validation": {
+        "samples": 0,
+        "recordings": 0,
+        "labels": {}
+      },
+      "calibration": {
+        "samples": 0,
+        "recordings": 0,
+        "labels": {}
+      },
+      "test": {
+        "samples": 1,
+        "recordings": 1,
+        "labels": {
+          "3": 1
+        }
+      }
+    },
+    "help": {
+      "train": {
+        "samples": 1,
+        "recordings": 1,
+        "labels": {
+          "1": 1
+        }
+      },
+      "validation": {
+        "samples": 1,
+        "recordings": 1,
+        "labels": {
+          "1": 1
+        }
+      },
+      "calibration": {
+        "samples": 0,
+        "recordings": 0,
+        "labels": {}
+      },
+      "test": {
+        "samples": 0,
+        "recordings": 0,
+        "labels": {}
+      }
+    }
+  },
+  "frames": {
+    "samples": 14,
+    "unique_cached_frames": 103,
+    "size": [
+      384,
+      384
+    ],
+    "mode": "RGB",
+    "normalization": "uint8, 0..255; encoder normalization deferred"
+  },
+  "integrity_checks_passed": true,
+  "selection_sha256": "7b356e3bda09aa7089580d24563f28e66200b02ff29e0f796e59d1aeabecd209"
+}

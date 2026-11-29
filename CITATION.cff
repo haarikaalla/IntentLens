@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use the IntentLens software, cite this repository and the GUIDE dataset paper."
+title: "IntentLens: Calibrated Selective Assistance for User-Aware Intelligent Interfaces"
+type: software
+authors:
+  - family-names: "Alla"
+    given-names: "Haarika"
+version: 0.2.0
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/haarikaalla/IntentLens"
+abstract: >-
+  Reproducible research software and a verified feasibility audit for temporal,
+  calibrated and cost-sensitive assistance decisions in GUI workflows. No
+  benchmark-model improvement or human-subject benefit is claimed by version 0.2.0.
+references:
+  - type: conference-paper
+    title: "GUIDE: A Benchmark for Understanding and Assisting Users in Open-Ended GUI Tasks"
+    authors:
+      - family-names: "Yang"
+        given-names: "Saelyne"
+      - family-names: "Yu"
+        given-names: "Jaesang"
+      - family-names: "Peng"
+        given-names: "Yi-Hao"
+      - family-names: "Lin"
+        given-names: "Kevin Qinghong"
+      - family-names: "Cho"
+        given-names: "Jae Won"
+      - family-names: "Song"
+        given-names: "Yale"
+      - family-names: "Kim"
+        given-names: "Juho"
+    year: 2026
+    conference: "IEEE/CVF Conference on Computer Vision and Pattern Recognition"
+    url: "https://arxiv.org/abs/2603.25864"

@@ -1,0 +1,66 @@
+{
+  "all_passed": true,
+  "checks": {
+    "60": {
+      "unique_annotation_ids": true,
+      "unique_media_ids": true,
+      "recording_separation": true,
+      "matching_recordings_and_intervals": true,
+      "no_known_ineligible_rows": true,
+      "one_binary_help_per_interval": true,
+      "ten_applications_each_split": true,
+      "all_sources_overall": true,
+      "count_and_byte_reconciliation": true
+    },
+    "60_balanced": {
+      "unique_annotation_ids": true,
+      "unique_media_ids": true,
+      "recording_separation": true,
+      "matching_recordings_and_intervals": true,
+      "no_known_ineligible_rows": true,
+      "one_binary_help_per_interval": true,
+      "ten_applications_each_split": true,
+      "all_sources_overall": true,
+      "count_and_byte_reconciliation": true
+    },
+    "70": {
+      "unique_annotation_ids": true,
+      "unique_media_ids": true,
+      "recording_separation": true,
+      "matching_recordings_and_intervals": true,
+      "no_known_ineligible_rows": true,
+      "one_binary_help_per_interval": true,
+      "ten_applications_each_split": true,
+      "all_sources_overall": true,
+      "count_and_byte_reconciliation": true
+    },
+    "80": {
+      "unique_annotation_ids": true,
+      "unique_media_ids": true,
+      "recording_separation": true,
+      "matching_recordings_and_intervals": true,
+      "no_known_ineligible_rows": true,
+      "one_binary_help_per_interval": true,
+      "ten_applications_each_split": true,
+      "all_sources_overall": true,
+      "count_and_byte_reconciliation": true
+    },
+    "100": {
+      "unique_annotation_ids": true,
+      "unique_media_ids": true,
+      "recording_separation": true,
+      "matching_recordings_and_intervals": true,
+      "no_known_ineligible_rows": true,
+      "one_binary_help_per_interval": true,
+      "ten_applications_each_split": true,
+      "all_sources_overall": true,
+      "count_and_byte_reconciliation": true
+    },
+    "global": {
+      "eligibility_unchanged": true,
+      "inventory_accounting": true,
+      "local_status_accounting": true,
+      "editlist_control_same_pixels": true
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "samples": 853,
+  "unique_cached_frames": 6412,
+  "size": [
+    384,
+    384
+  ],
+  "mode": "RGB",
+  "normalization": "uint8; encoder normalization deferred",
+  "workers": 4,
+  "elapsed_seconds": 1227.1194825000002,
+  "shards": [
+    {
+      "samples": 142,
+      "unique_cached_frames": 1082,
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB",
+      "normalization": "uint8, 0..255; encoder normalization deferred",
+      "shard": 0
+    },
+    {
+      "samples": 173,
+      "unique_cached_frames": 1281,
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB",
+      "normalization": "uint8, 0..255; encoder normalization deferred",
+      "shard": 3
+    },
+    {
+      "samples": 302,
+      "unique_cached_frames": 2258,
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB",
+      "normalization": "uint8, 0..255; encoder normalization deferred",
+      "shard": 2
+    },
+    {
+      "samples": 236,
+      "unique_cached_frames": 1791,
+      "size": [
+        384,
+        384
+      ],
+      "mode": "RGB",
+      "normalization": "uint8, 0..255; encoder normalization deferred",
+      "shard": 1
+    }
+  ]
+}

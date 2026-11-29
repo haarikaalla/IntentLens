@@ -1,0 +1,27 @@
+{
+  "all_identical": true,
+  "files": {
+    "candidate_60_balanced_splits.json": true,
+    "cohort_comparison.json": true,
+    "candidate_70_media.json": true,
+    "annotation_inventory.jsonl": true,
+    "known_media_exclusions.json": true,
+    "candidate_70_splits.json": true,
+    "candidate_80_annotations.jsonl": true,
+    "candidate_60_annotations.jsonl": true,
+    "candidate_60_splits.json": true,
+    "candidate_80_media.json": true,
+    "candidate_60_balanced_media.json": true,
+    "candidate_60_media.json": true,
+    "candidate_70_annotations.jsonl": true,
+    "candidate_60_balanced_annotations.jsonl": true,
+    "recording_inventory.csv": true,
+    "candidate_100_media.json": true,
+    "candidate_100_splits.json": true,
+    "annotation_exclusions.json": true,
+    "support_gates.json": true,
+    "candidate_80_splits.json": true,
+    "candidate_100_annotations.jsonl": true
+  },
+  "method": "Independent temporary regeneration from unchanged annotations and local eligibility evidence; no network"
+}

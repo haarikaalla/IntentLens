@@ -1,0 +1,10 @@
+{
+  "samples": 14,
+  "unique_cached_frames": 103,
+  "size": [
+    384,
+    384
+  ],
+  "mode": "RGB",
+  "normalization": "uint8, 0..255; encoder normalization deferred"
+}
