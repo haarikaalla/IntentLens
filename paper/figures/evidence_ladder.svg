@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="720" viewBox="0 0 1000 720" role="img" aria-labelledby="title desc">
+<title id="title">IntentLens evidence ladder</title><desc id="desc">Five ascending evidence levels from data feasibility through predictive, decision, causal HCI, and deployment validity. Only data feasibility is complete.</desc>
+<style>.h{font:700 27px Arial;fill:#17324d}.t{font:20px Arial;fill:#17324d}.s{font:16px Arial;fill:#526d82}.box{stroke:#32465a;stroke-width:2}</style><rect width="1000" height="720" fill="white"/>
+<text x="500" y="48" text-anchor="middle" class="h">Evidence required before deployment claims</text>
+<path d="M500 635 V90" stroke="#526d82" stroke-width="4"/><path d="M490 105 L500 85 L510 105" fill="#526d82"/>
+<rect class="box" x="90" y="565" width="820" height="95" rx="15" fill="#d9eaf7"/><text x="120" y="602" class="t">E1 · Data feasibility — COMPLETE</text><text x="120" y="632" class="s">media, timestamps, eligibility, exclusions and leakage controls</text>
+<rect class="box" x="150" y="445" width="700" height="90" rx="15" fill="#e2f0d9"/><text x="180" y="480" class="t">E2 · Predictive validity — NOT RUN</text><text x="180" y="510" class="s">locked recording-grouped test predictions</text>
+<rect class="box" x="210" y="330" width="580" height="85" rx="15" fill="#fff2cc"/><text x="240" y="365" class="t">E3 · Decision validity — NOT RUN</text><text x="240" y="393" class="s">calibration, cost curves and sensitivity</text>
+<rect class="box" x="270" y="220" width="460" height="80" rx="15" fill="#fce4d6"/><text x="300" y="253" class="t">E4 · Causal HCI validity</text><text x="300" y="280" class="s">randomized intervention outcomes</text>
+<rect class="box" x="330" y="115" width="340" height="75" rx="15" fill="#e4dfec"/><text x="360" y="147" class="t">E5 · Deployment validity</text><text x="360" y="174" class="s">longitudinal and diverse settings</text>
+</svg>

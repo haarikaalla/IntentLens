@@ -1,6 +1,6 @@
 # IntentLens
 
-**Calibrated selective assistance for user-aware intelligent interfaces.**
+**Agency-aware intervention-value learning for user-aware intelligent interfaces.**
 
 IntentLens investigates when a GUI assistant should offer help, ask a question or stay silent. It combines a reproducible GUIDE data audit with research software for temporal prediction, calibration and explicit decision costs.
 
@@ -23,6 +23,8 @@ The proposed help train/validation/calibration/test partitions retain 18/21, 15/
 ![Actual cohort eligibility](results/plots/cohort_eligibility.png)
 
 See the [validation report](results/cohort60_validation/validation_report.md), [machine-readable summary](results/cohort60_validation/cohort_summary.json), [working manuscript](paper/paper_draft.md), [architecture](docs/architecture.md) and [interview guide](docs/interview_preparation.md).
+
+The journal-level research direction distinguishes predicting apparent help need from estimating whether an intervention actually benefits a user. See the [ACM submission readiness assessment](paper/acm_submission_readiness.md) and [causal HCI protocol](paper/causal_hci_protocol.md). These are proposed research materials, not evidence that a human study has run.
 
 ## Implemented, tested and remaining
 

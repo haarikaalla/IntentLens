@@ -83,3 +83,15 @@ D29: Request separate approvals for acquisition/validation and then final eligib
 
 
 D30: The user approved the proposed 60-recording expansion and requested safe, faster downloads. Acquire only the frozen 60_balanced media list, reuse completed local files, and use bounded HTTPS range downloads from the published host with local-only MP4 decoding. No antivirus scanner is installed; do not claim virus-free certification. This approval covers acquisition and unchanged-rule validation, not final cohort freeze or training.
+
+## 29 November 2026 — journal-level reframing
+
+D31: Reframe the prospective contribution from help-need classification to **causal intervention benefit under agency constraints**. GUIDE supports perception and offline prediction but does not observe counterfactual outcomes of silence, hints, clarification or direct help.
+
+D32: Treat TiiS as the primary ACM journal fit and TOCHI as a stretch target after a substantial human-subject contribution. Venue ranking is year- and database-dependent; do not promise Q1 acceptance or select a venue only by quartile.
+
+D33: Do not submit the current feasibility manuscript as an effectiveness paper. The validated cohort fails support gates, no GUIDE model comparison has run, and no human intervention outcome exists.
+
+D34: Require ethics review/determination, preregistration, a pilot-informed participant-level power analysis, randomized action propensities and cluster-aware inference before causal HCI claims.
+
+D35: Use publication figures and result-table shells to specify required evidence, but visibly label unexecuted cells as `NOT RUN`; never convert expected outcomes or synthetic tests into benchmark results.

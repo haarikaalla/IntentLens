@@ -1,5 +1,9 @@
 # Architecture and execution status
 
+![IntentLens-Causal architecture](../paper/figures/system_architecture.svg)
+
+The publication architecture separates **observation**, **understanding**, **decision**, and **causal outcome learning**. This matters because a classifier that detects apparent help need cannot establish whether an intervention improves the user's outcome. The dashed feedback path requires randomized intervention data and has not been executed.
+
 ```mermaid
 flowchart LR
   A[Authorised GUIDE annotations and media] --> B[Hashes, decoding, timestamp coverage]

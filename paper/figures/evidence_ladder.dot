@@ -1,0 +1,10 @@
+digraph Evidence {
+  graph [rankdir=TB, bgcolor="transparent", pad=0.2, nodesep=0.2, ranksep=0.3, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, width=4.6, color="#32465A"];
+  e1 [label="E1 · Data feasibility\nmedia, timestamps, eligibility, leakage", fillcolor="#D9EAF7"];
+  e2 [label="E2 · Predictive validity\nlocked recording-grouped test predictions", fillcolor="#E2F0D9"];
+  e3 [label="E3 · Decision validity\ncalibration, cost curves, sensitivity", fillcolor="#FFF2CC"];
+  e4 [label="E4 · Causal HCI validity\nrandomized intervention outcomes", fillcolor="#FCE4D6"];
+  e5 [label="E5 · Deployment validity\nlongitudinal, diverse users and settings", fillcolor="#E4DFEC"];
+  e1 -> e2 -> e3 -> e4 -> e5;
+}

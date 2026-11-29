@@ -1,0 +1,40 @@
+digraph IntentLens {
+  graph [rankdir=LR, bgcolor="transparent", pad=0.25, nodesep=0.35, ranksep=0.55, fontname="Helvetica"];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#32465A", fillcolor="#F5F8FB", margin="0.12,0.08"];
+  edge [color="#526D82", penwidth=1.5, arrowsize=0.7];
+
+  subgraph cluster_observe {
+    label="Observe"; color="#9CC2E5"; style="rounded";
+    video [label="GUI sequence\n(no transcript/audio)"];
+    valid [label="Integrity + temporal\neligibility checks"];
+    visual [label="Frozen visual encoder\n+ optional OCR ablation"];
+    temporal [label="Last frame / pooling /\ntemporal Transformer"];
+    video -> valid -> visual -> temporal;
+  }
+
+  subgraph cluster_understand {
+    label="Understand"; color="#A9D18E"; style="rounded";
+    heads [label="Masked task heads\nbehaviour · intent · help"];
+    calibration [label="Held-out calibration\n+ uncertainty"];
+    temporal -> heads -> calibration;
+  }
+
+  subgraph cluster_decide {
+    label="Decide"; color="#FFD966"; style="rounded";
+    effects [label="Action-specific benefit\nmodels τₐ(x,u)"];
+    constraints [label="Interruption budget\n+ agency/risk costs"];
+    policy [label="Constrained policy"];
+    calibration -> effects;
+    effects -> policy;
+    constraints -> policy;
+  }
+
+  subgraph cluster_interact {
+    label="Interact and learn"; color="#F4B183"; style="rounded";
+    action [label="SILENT · HINT · ASK\n· DIRECT HELP"];
+    outcome [label="Task progress · burden\nagency · acceptance"];
+    policy -> action -> outcome;
+    outcome -> effects [style=dashed, label=" randomized outcomes", fontname="Helvetica", fontsize=9];
+  }
+}
+

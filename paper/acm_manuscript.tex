@@ -1,0 +1,77 @@
+% ACM review manuscript shell. Replace anonymous metadata only after venue instructions are checked.
+\documentclass[manuscript,review,anonymous]{acmart}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\graphicspath{{figures/}}
+\title{IntentLens-Causal: Agency-Aware Intervention-Value Learning for GUI Assistance}
+
+\begin{abstract}
+AI assistants can infer apparent help need from interaction traces, but this does not establish that an intervention will benefit the user. IntentLens-Causal formulates proactive GUI assistance as an agency-constrained causal decision problem. The system represents chronological GUI activity, predicts behaviour and intent, and selects among silence, hints, clarification and direct help using estimated action-specific benefit. We report a reproducible GUIDE feasibility audit: 1,068 approved media assets and 1,950 proposed task rows were validated under fixed temporal rules, leaving 853 eligible rows. Prespecified class-support gates failed; therefore no predictive or causal effectiveness claim is made. We provide a preregistered evaluation design that combines leakage-safe offline prediction with randomized micro-interventions measuring task progress, interruption and agency.
+\end{abstract}
+
+\keywords{human--AI interaction, mixed initiative, proactive assistance, GUI understanding, causal inference, selective prediction, user agency}
+
+\begin{document}
+\maketitle
+
+\section{Introduction}
+Predicting that a person appears to need help is not equivalent to estimating that interrupting them will improve their outcome. Assistance may accelerate progress, but it may also disrupt thought or suppress useful exploration. We ask whether a temporally aware assistant can estimate which intervention, if any, improves the task--agency trade-off under a user-attention budget.
+
+\section{Research Gap and Contributions}
+Temporal GUI understanding, mixed-initiative interaction, calibration and abstention are established research areas. Our proposed contribution is the identification and evaluation of action-specific intervention value rather than another help-need threshold. The intended contributions are a reproducible GUIDE audit, a leakage-controlled predictive protocol, a randomized micro-intervention design and an agency-constrained causal policy. Only the audit and software infrastructure are currently complete.
+
+\begin{figure*}
+  \centering
+  \IfFileExists{figures/system_architecture.pdf}{%
+    \includegraphics[width=\textwidth]{system_architecture.pdf}%
+  }{\fbox{\parbox{0.94\textwidth}{\centering Publication figure source: \\texttt{figures/system\_architecture.svg}. Convert the verified SVG to PDF before final typesetting.}}}
+  \caption{IntentLens-Causal separates visual observation and prediction from action-effect learning. The randomized feedback path has not yet been executed.}
+  \Description{Four stages observe a GUI sequence, predict user state, choose an assistance action under agency constraints, and learn from randomized user outcomes.}
+\end{figure*}
+
+\section{Formulation}
+For context $x$, user features $u$, action $a$ and outcome $Y(a)$, the decision-relevant conditional effect is
+\begin{equation}
+\tau_a(x,u)=\mathbb{E}[Y(a)-Y(\mathrm{silent})\mid X=x,U=u].
+\end{equation}
+The policy maximizes estimated effect minus interruption, agency and risk costs, subject to an expected intervention budget. GUIDE help labels can train a predictor of annotated need but cannot identify $\tau_a$.
+
+\section{Verified Dataset Audit}
+Every approved asset and proposed interval was validated without changing source timestamps or manufacturing frames. Transcripts and audio are excluded from visual inputs. Recording groups remain intact; participant-disjoint generalization cannot be claimed because participant mapping is unavailable.
+
+\begin{table}
+\caption{Measured feasibility results. Row counts are not independent participants.}
+\label{tab:audit}
+\begin{tabular}{lr}\toprule
+Quantity & Observed \\\midrule
+Approved media assets validated & 1,068 \\
+Proposed annotation rows checked & 1,950 \\
+Eligible task rows & 853 \\
+Behaviour / intent / help rows & 424 / 248 / 181 \\
+Eligible unique intervals & 811 \\
+Recordings retaining eligible rows & 59 \\
+\bottomrule\end{tabular}
+\end{table}
+
+\section{Proposed Evaluation}
+The offline study compares majority, classical frozen-feature, last-frame, temporal-pooling, temporal-Transformer and masked multi-task models on identical eligible examples. Calibration uses a separate partition. The human study randomizes silence, hints, clarification and direct help at eligible opportunities and logs assignment propensities. Intention-to-treat effects precede policy learning; participant-clustered uncertainty and overlap diagnostics are required.
+
+\begin{table*}
+\caption{Evidence matrix. Dashes are intentionally not numerical results.}
+\begin{tabular}{llll}\toprule
+Claim & Required evidence & Status & Allowed conclusion \\\midrule
+Data feasibility & Asset and interval checks & Measured & Eligibility and exclusions \\
+Temporal prediction & Locked test predictions & Not run & No performance claim \\
+Calibration/policy & Held-out probabilities & Not run & Formula/software only \\
+Intervention benefit & Randomized human outcomes & Not run & No user-benefit claim \\
+\bottomrule\end{tabular}
+\end{table*}
+
+\section{Limitations and Ethics}
+The cohort failed prespecified support floors. Offline help annotations do not measure intervention effects. The proposed human study requires institutional ethics review, consent, privacy-preserving task environments and preregistration before recruitment. Composite task--agency utility embeds normative weights and must be accompanied by component outcomes and sensitivity analysis.
+
+\section{Conclusion}
+IntentLens-Causal changes the target from detecting apparent need to estimating whether a specific intervention is worth its burden. The present evidence establishes feasibility and exposes limitations; predictive and causal hypotheses remain open.
+
+% Convert the verified bibliography in paper_draft.md to BibTeX before submission.
+\end{document}
