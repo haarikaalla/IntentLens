@@ -13,4 +13,3 @@ Suggested reviewers: to be provided in the submission system.
 Sincerely,
 Haarika Alla
 Independent researcher, India
-haarika.alla@siemens.com

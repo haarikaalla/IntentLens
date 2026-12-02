@@ -4,7 +4,7 @@ The manuscript no longer contains placeholder markers. The items below were fill
 statements and must be confirmed by the author before submission.
 
 ## Author information (filled; please verify)
-- [ ] E-mail: haarika.alla@siemens.com (taken from git config; use a personal address if this work is unrelated to your employer)
+- [ ] E-mail: add your personal address as `\email{...}` after `\sur{Alla}}` in the title block and in `cover_letter.md`
 - [ ] Affiliation: "Independent researcher" (from the earlier draft)
 - [ ] Funding: "No funding was received for conducting this study."
 - [ ] Competing interests: "The author has no relevant financial or non-financial interests to disclose." (check employer policy)
