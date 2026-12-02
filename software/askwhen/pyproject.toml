@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "askwhen"
+version = "0.1.0"
+description = "Decision regions, calibration-to-cost bounds, fatigue-aware and conformal policies for proactive assistants"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Haarika Alla"}]
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "scipy>=1.10"]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.urls]
+Repository = "https://github.com/haarikaalla/IntentLens"
+
+[tool.setuptools.packages.find]
+where = ["src"]

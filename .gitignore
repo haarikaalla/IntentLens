@@ -41,3 +41,6 @@ results/cohort_design/*
 !results/cohort_design/resource_estimates.json
 !results/cohort_design/design_integrity_checks.json
 !results/cohort_design/reproducibility_checks.json
+
+# Analysis logs for the manuscript are part of the reproducibility record.
+!paper/springer/analysis/logs/*.log

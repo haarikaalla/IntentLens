@@ -1,0 +1,679 @@
+%Version 3.1 December 2024 -- Springer Nature LaTeX template (sn-jnl.cls)
+\documentclass[pdflatex,sn-mathphys-num]{sn-jnl}
+
+\usepackage{graphicx}%
+\usepackage{multirow}%
+\usepackage{amsmath,amssymb,amsfonts}%
+\usepackage{amsthm}%
+\usepackage{mathrsfs}%
+\usepackage[title]{appendix}%
+\usepackage{xcolor}%
+\usepackage{textcomp}%
+\usepackage{manyfoot}%
+\usepackage{booktabs}%
+\usepackage{array}%
+\usepackage{algorithm}%
+\usepackage{algorithmicx}%
+\usepackage{algpseudocode}%
+\usepackage{listings}%
+
+\theoremstyle{thmstyleone}%
+\newtheorem{theorem}{Theorem}%
+\newtheorem{proposition}[theorem]{Proposition}%
+\newtheorem{corollary}[theorem]{Corollary}%
+\theoremstyle{thmstyletwo}%
+\newtheorem{remark}{Remark}%
+\theoremstyle{thmstylethree}%
+\newtheorem{definition}{Definition}%
+
+\newcommand{\cfp}{c_{\mathrm{FP}}}
+\newcommand{\cfn}{c_{\mathrm{FN}}}
+\newcommand{\cq}{c_{Q}}
+\newcommand{\ece}{\mathrm{ECE}}
+
+\raggedbottom
+
+\begin{document}
+
+\title[When Should a GUI Assistant Ask?]{When Should a GUI Assistant Ask? Closed-Form Decision Regions, Calibration-to-Cost Bounds and a No-Information Audit of Selective Assistance}
+
+\author*[1]{\fnm{Haarika} \sur{Alla}}\email{[AUTHOR TO CONFIRM]}
+
+\affil*[1]{\orgdiv{Computer Science (Data Science)}, \orgname{Independent undergraduate researcher}, \orgaddress{\country{India}}}
+
+\abstract{Proactive assistants that observe graphical user interface (GUI) activity must decide whether to act, ask a clarification question or remain silent. Existing GUI benchmarks score help-need prediction, and existing uncertainty methods score abstention, but neither specifies when a calibrated help probability justifies interrupting a user. We study this decision as an explicit three-action cost problem and make four contributions. First, we derive closed-form action regions and prove that clarification is ever optimal if and only if the response probability exceeds $\cq(\cfp+\cfn)/(\cfp\cfn)$. Second, we prove that the excess decision cost caused by miscalibration is at most $(\cfp+\cfn)$ times the expected calibration error, and that a perfectly calibrated predictor can never cost more than a no-information policy. Third, we introduce a minimax-regret policy for unknown clarification-response probability and a recording-level conformal procedure that controls the false-intervention rate. Fourth, we apply these results to a recording-grouped evaluation of 1,918 eligible examples from 95 GUIDE recordings. Reanalysing the reported offline policy shows that the no-information policy (always ask) has cost 0.380 at the reported setting; three of four trained help models (0.386--0.393) do not beat it, and the best model improves on it by only 4.0\%. A perfectly calibrated predictor would need an AUROC of only about 0.60 to match the best model. Simulations confirm the bound (0 violations in 858 configurations), show that validation-fitted temperature scaling worsens an already calibrated model in 100\% of replicates, and show that recording-level risk control lowers the probability of exceeding the target false-intervention rate. The results reframe proactive GUI assistance as a decision-calibration problem and supply baselines that future help models must beat.}
+
+\keywords{selective assistance, mixed-initiative interfaces, calibration, decision theory, conformal risk control, user modelling, graphical user interfaces}
+
+\maketitle
+
+%=====================================================================
+\section{Introduction}\label{sec:intro}
+
+Intelligent interfaces have long attempted to infer when a user needs help. The Lumi\`ere project modelled the goals and needs of software users with Bayesian networks to decide when an assistant should intervene~\cite{horvitz1998lumiere}, and the principles of mixed-initiative interaction made the expected cost of an unwanted interruption an explicit design consideration~\cite{horvitz1999principles,horvitz2003attention}. Two decades of interruption research show that poorly timed assistance harms task performance, error rate and affect~\cite{mcfarlane2002interruption,bailey2006attention,adamczyk2004interruption,iqbal2008notification,mark2008cost}. Recent GUI benchmarks have renewed interest in this problem. GUIDE~\cite{yang2026guide} provides behaviour-state, intent and help-need labels for novices working in ten real applications, moving evaluation beyond the instruction-following and action-execution focus of web and desktop agent benchmarks~\cite{deng2023mind2web,zhou2024webarena,xie2024osworld,rawles2023aitw,cheng2024seeclick}.
+
+However, a predicted help label is not an intervention rule. An assistant that is 70\% confident that a user needs help still has to decide whether to offer help (and risk a false intervention), ask a clarification question (and spend user attention), or stay silent (and risk missing a real need). The choice depends on costs, on how reliable the probability is, and on how often users answer a clarification question usefully. Calibration studies report expected calibration error (ECE)~\cite{guo2017calibration,nixon2019measuring}; selective classification reports risk--coverage trade-offs~\cite{chow1970optimum,geifman2017selective}; and learning-to-defer methods choose between a model and an expert~\cite{madras2018predict,mozannar2020consistent}. None of these, on its own, tells a designer whether a given predictor is good enough to justify interrupting a GUI user, or how large an improvement in calibration is worth in decision terms.
+
+This paper studies that gap. Building on the IntentLens recording-grouped evaluation of GUIDE, we treat proactive assistance as a three-action decision problem and ask four research questions:
+\begin{itemize}
+\item[\textbf{RQ1}] Under what conditions is asking for clarification ever optimal, and where are the action boundaries?
+\item[\textbf{RQ2}] How much decision cost can miscalibration cause, and what baseline must any help predictor beat?
+\item[\textbf{RQ3}] How should the policy behave when the clarification-response probability is unknown, and how can false interventions be controlled with a finite-sample guarantee across recordings?
+\item[\textbf{RQ4}] When these tools are applied to compact and pretrained visual help predictors on GUIDE, how much decision value do the predictors actually provide?
+\end{itemize}
+
+\paragraph{Contributions.} We make the following contributions:
+\begin{enumerate}
+\item \textbf{Closed-form decision geometry (Theorem~\ref{thm:regions}).} We derive the three action regions and an if-and-only-if condition for the existence of a clarification region, $\rho>\cq(\cfp+\cfn)/(\cfp\cfn)$. A 10,001-point numerical grid reproduces the analytic regions with zero non-tie mismatches across 48 cost tuples.
+\item \textbf{Calibration-to-cost bound and a no-information baseline (Theorem~\ref{thm:bound}, Corollary~\ref{cor:noinfo}).} We prove that excess cost caused by miscalibration is at most $(\cfp+\cfn)\,\ece$ and that a perfectly calibrated predictor can never cost more than the best constant action at the base rate. This turns the base-rate policy into a principled baseline.
+\item \textbf{Robust and risk-controlled policies.} We give a minimax-regret policy for interval-valued response probabilities (Proposition~\ref{prop:robust}), a label-shift correction of the action boundaries for new applications (Proposition~\ref{prop:shift}), and a recording-level conformal risk control procedure (Algorithm~\ref{alg:crc}) that bounds the expected per-recording false-intervention rate.
+\item \textbf{An empirical audit on GUIDE.} On 1,918 eligible examples from 95 recordings, we report predictive, calibration, temporal-ablation and application-held-out results, and we show that three of four trained help models do not beat the no-information policy at the reported cost setting.
+\item \textbf{Simulation evidence.} Controlled simulations confirm the bound, explain why temperature scaling degraded an already conservative model, and characterise the cost of recording-level risk control.
+\end{enumerate}
+
+Table~\ref{tab:position} positions the work. The contribution is not a stronger visual classifier; it is a decision-level account of when visual help predictions are, and are not, sufficient to justify intervention.
+
+\begin{table}[t]
+\caption{Positioning of this work relative to representative prior lines of research.}\label{tab:position}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{2.0cm}>{\raggedright\arraybackslash}p{3.3cm}}
+\toprule
+Line of work & Object of study & Decision output & Type of guarantee or evidence \\
+\midrule
+Lumi\`ere~\cite{horvitz1998lumiere} & Bayesian user model of software users' goals and needs & Offer assistance or not & Expected-utility reasoning \\
+GUIDE~\cite{yang2026guide} & Behaviour, intent and help need in open-ended GUI tasks & Predicted labels & Benchmark metrics \\
+Proactive programming assistants~\cite{chen2025needhelp} & Design of proactive AI assistance & Interface behaviours & User study \\
+Selective classification~\cite{chow1970optimum,geifman2017selective} & Predict-or-abstain & Accept/reject & Risk--coverage; selective-risk bounds \\
+Learning to defer~\cite{madras2018predict,mozannar2020consistent} & Model versus human expert & Predict/defer & Surrogate-loss consistency \\
+Decision calibration~\cite{zhao2021decisioncal} & Calibration relative to decision losses & Any loss-minimising decision & Decision-loss indistinguishability \\
+Conformal risk control~\cite{angelopoulos2024crc} & Monotone losses & Threshold & Finite-sample expected-risk bound \\
+\textbf{This work} & Help need in GUI workflows & \textbf{Act / ask / silent} & Closed-form regions; calibration-to-cost bound; recording-level risk control; empirical audit \\
+\botrule
+\end{tabular*}
+\end{table}
+
+%=====================================================================
+\section{Related work}\label{sec:related}
+
+\paragraph{Help systems and user modelling.} Software learnability research documents how novices struggle with feature-rich applications~\cite{grossman2009learnability}. Contextual help systems such as Ambient Help~\cite{matejka2011ambient} and LemonAid~\cite{chilana2012lemonaid} reduce the cost of finding help but leave the user in control of when help appears. Bayesian user models in Lumi\`ere~\cite{horvitz1998lumiere} inferred need from interaction events and used expected utility to decide whether to intervene. Sensor-based interruptibility models~\cite{fogarty2005interruptibility} predicted when interruptions would be tolerated. Our formulation inherits this decision-theoretic view but adds explicit calibration, a clarification action with uncertain response, and finite-sample risk control.
+
+\paragraph{GUI agents and benchmarks.} Mind2Web~\cite{deng2023mind2web}, WebArena~\cite{zhou2024webarena}, OSWorld~\cite{xie2024osworld}, Android in the Wild~\cite{rawles2023aitw} and SeeClick~\cite{cheng2024seeclick} evaluate task completion and grounding. Their labels describe actions rather than human help need. GUIDE~\cite{yang2026guide} instead labels behaviour states, candidate-conditioned intent and help need from novice recordings, which makes it the appropriate primary benchmark for this study. Frozen vision--language encoders such as CLIP~\cite{radford2021clip} and SigLIP~\cite{zhai2023siglip} provide transferable visual representations.
+
+\paragraph{Interruption and human--AI interaction.} Interruption costs depend on timing and task boundaries~\cite{adamczyk2004interruption,iqbal2008notification,mark2008cost}. Human--AI guidelines emphasise communicating uncertainty and supporting efficient dismissal and correction~\cite{amershi2019guidelines,shneiderman2020hcai,yang2020reexamining}. Confidence displays alone do not guarantee appropriate reliance~\cite{zhang2020confidence,kocielnik2019imperfect}, and the most accurate model is not necessarily the best teammate~\cite{bansal2021accurate}. Chen et al.~\cite{chen2025needhelp} showed experimentally that proactive assistance design matters for programmers.
+
+\paragraph{Calibration and proper scoring.} Modern neural networks can be miscalibrated~\cite{guo2017calibration}; Platt and temperature scaling, histogram binning and isotonic methods are standard post-hoc remedies~\cite{platt1999probabilistic,zadrozny2002transforming,niculescu2005predicting}. ECE estimates are biased and bin-dependent~\cite{kumar2019verified,nixon2019measuring,roelofs2022mitigating}, so proper scores such as the Brier score~\cite{brier1950verification,murphy1973partition,gneiting2007scoring} are reported alongside. Decision calibration~\cite{zhao2021decisioncal} and multicalibration~\cite{hebertjohnson2018multicalibration} argue that calibration should be assessed relative to downstream decisions and subgroups; our Theorem~\ref{thm:bound} provides a simple instance of this argument for three-action assistance.
+
+\paragraph{Selective prediction, deferral and conformal methods.} Chow's reject option~\cite{chow1970optimum}, selective classification~\cite{elyaniv2010foundations,geifman2017selective,geifman2019selectivenet} and learning to defer~\cite{madras2018predict,mozannar2020consistent} formalise abstention. Clarification differs from abstention: it consumes user attention and its benefit depends on whether the user responds. Conformal prediction~\cite{vovk2005algorithmic,angelopoulos2023gentle} and conformal risk control (CRC)~\cite{angelopoulos2024crc} provide finite-sample guarantees under exchangeability; extensions address non-exchangeable and hierarchical data~\cite{barber2023beyond,dunn2023hierarchical}. We use the hierarchical view to calibrate at the recording level.
+
+\paragraph{Cost-sensitive decisions and shift.} Cost-sensitive learning reduces binary decisions to a probability threshold~\cite{elkan2001foundations}; decision-curve analysis evaluates models across thresholds~\cite{vickers2006dca}; and prior-shift correction adjusts probabilities to a new base rate~\cite{saerens2002adjusting,lipton2018labelshift}. Minimax regret~\cite{savage1951theory,berger1985decision} provides a decision rule when a parameter is only bounded. We combine these into a single three-action analysis.
+
+%=====================================================================
+\section{Problem formulation and theory}\label{sec:theory}
+
+Let $x$ denote a chronological sequence of GUI frames, $Y\in\{0,1\}$ the annotated help label and $q(x)\in[0,1]$ a model's help probability. Let $\bar p(q)=\Pr(Y=1\mid q(X)=q)$ be the calibration function of the model; the model is perfectly calibrated when $\bar p(q)=q$. Following the IntentLens formulation, the assistant chooses $a\in\{\text{silent},\text{ask},\text{act}\}$. Acting when help is not needed costs $\cfp$; staying silent when help is needed costs $\cfn$. Asking costs $\cq$ and, with probability $\rho$, reveals the true need so that no further cost is incurred; otherwise the assistant falls back to a binary action $f\in\{\text{silent},\text{act}\}$. The conditional expected costs at probability $p$ are
+\begin{align}
+R_{\text{silent}}(p) &= \cfn\, p, \qquad R_{\text{act}}(p) = \cfp\,(1-p), \label{eq:binary}\\
+R_{\text{ask},f}(p) &= \cq + (1-\rho)\,R_f(p), \qquad R_{\text{ask}}(p)=\min_f R_{\text{ask},f}(p). \label{eq:ask}
+\end{align}
+The Bayes risk is $J(p)=\min\{R_{\text{silent}}(p),R_{\text{ask}}(p),R_{\text{act}}(p)\}$, a concave function as the minimum of affine functions. Table~\ref{tab:notation} summarises notation.
+
+\begin{table}[t]
+\caption{Notation.}\label{tab:notation}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}ll}
+\toprule
+Symbol & Meaning \\
+\midrule
+$q(x)$, $\bar p(q)$ & Model help probability; true help rate among inputs with score $q$ \\
+$\pi$ & Help prevalence (base rate); $\pi=287/441=0.651$ in the studied cohort \\
+$\cfp$, $\cfn$ & Cost of a false intervention; cost of missed help \\
+$\cq$, $\rho$ & Cost of a clarification question; probability that it reveals the need \\
+$t=\cfp/(\cfp+\cfn)$ & Binary act/silent threshold \\
+$[\ell,u]$ & Clarification interval, $\ell=\cq/(\rho\cfn)$, $u=1-\cq/(\rho\cfp)$ \\
+$J(p)$ & Bayes risk at probability $p$ \\
+$\ece$ & $\mathbb{E}\,|q(X)-\bar p(q(X))|$ (population, unbinned) \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Closed-form decision regions}
+
+\begin{theorem}[Action regions]\label{thm:regions}
+Let $\cfp,\cfn>0$, $\cq\ge 0$ and $\rho\in(0,1]$. A clarification region exists if and only if
+\begin{equation}\label{eq:askexists}
+\rho\,\frac{\cfp\cfn}{\cfp+\cfn} > \cq \quad\Longleftrightarrow\quad \rho > \cq\,\frac{\cfp+\cfn}{\cfp\cfn}.
+\end{equation}
+In that case the Bayes policy is silent for $p\le\ell$, asks for $\ell<p<u$ and acts for $p\ge u$, with $\ell=\cq/(\rho\cfn)$ and $u=1-\cq/(\rho\cfp)$. Otherwise it is silent for $p\le t$ and acts for $p>t$, where $t=\cfp/(\cfp+\cfn)$. The largest risk reduction that clarification can provide over the best binary action is $\max\{0,\ \rho\cfp\cfn/(\cfp+\cfn)-\cq\}$, attained at $p=t$.
+\end{theorem}
+
+\begin{proof}
+Write $B(p)=\min\{R_{\text{silent}}(p),R_{\text{act}}(p)\}$. Asking is strictly better than both binary actions iff $\cq+(1-\rho)B(p)<B(p)$, i.e.\ $\cq<\rho B(p)$. Because $B$ is the minimum of an increasing and a decreasing affine function, it is maximised at their intersection $p=t$ with value $\cfp\cfn/(\cfp+\cfn)$. Hence a $p$ with $\cq<\rho B(p)$ exists iff \eqref{eq:askexists} holds. When it does, $\cq<\rho B(p)$ is equivalent to $\cq<\rho\cfn p$ and $\cq<\rho\cfp(1-p)$, giving $\ell<p<u$. Outside this interval the policy reduces to the binary rule with threshold $t$, and $\ell<t<u$ whenever \eqref{eq:askexists} holds. The gain $\rho B(p)-\cq$ is maximised at $p=t$.
+\end{proof}
+
+Theorem~\ref{thm:regions} makes explicit what the earlier IntentLens analysis reported only through a numerical sweep: whether clarification is ever useful is decided by a single inequality, independent of any model. For the reported setting ($\cfp=2,\cfn=1,\cq=0.25,\rho=0.8$) the clarification interval is $(0.313,0.844)$, which contains the cohort base rate $\pi=0.651$.
+
+\subsection{Calibration-to-cost bound and the no-information baseline}
+
+\begin{theorem}[Calibration-to-cost bound]\label{thm:bound}
+Let $\hat a(q)$ (with fallback $\hat f(q)$) be the Bayes action computed by plugging $q$ into \eqref{eq:binary}--\eqref{eq:ask}, and let $a^\star$ be the Bayes action computed from $\bar p(q)$. Then
+\begin{equation}
+\mathbb{E}\big[R_{\hat a(q)}(\bar p(q)) - J(\bar p(q))\big] \;\le\; (\cfp+\cfn)\;\mathbb{E}\big|q-\bar p(q)\big| \;=\; (\cfp+\cfn)\,\ece .
+\end{equation}
+For the binary policy ($\rho=0$ or no clarification region) the constant is tight.
+\end{theorem}
+
+\begin{proof}
+Each action--fallback pair has an affine cost $C_k(p)$ whose slope lies in $[-\cfp,\cfn]$: silent has slope $\cfn$, act has slope $-\cfp$, and ask with fallback $f$ has slope $(1-\rho)$ times one of these. Fix $q$ and let $p=\bar p(q)$, $k=\hat a(q)$, $k^\star=a^\star$. Since $k$ minimises $C$ at $q$, $C_k(q)\le C_{k^\star}(q)$. Therefore
+$C_k(p)-C_{k^\star}(p)\le [C_k(p)-C_k(q)]-[C_{k^\star}(p)-C_{k^\star}(q)]\le(\cfp+\cfn)|p-q|$, because the difference of two slopes in $[-\cfp,\cfn]$ is at most $\cfp+\cfn$ in absolute value. Taking expectations over $q$ gives the result. For the binary rule, when $p$ and $q$ lie on opposite sides of $t$ the excess is $(\cfp+\cfn)|p-t|$, which approaches $(\cfp+\cfn)|p-q|$ as $q\to t$.
+\end{proof}
+
+\begin{corollary}[No-information baseline]\label{cor:noinfo}
+For any perfectly calibrated predictor, the expected cost of its Bayes policy satisfies $\mathbb{E}[J(q)]\le J(\pi)$. Hence a predictor whose offline cost exceeds $J(\pi)$ is either miscalibrated in a decision-relevant way or its estimated cost is dominated by sampling variation.
+\end{corollary}
+
+\begin{proof}
+If $\bar p(q)=q$ then $\mathbb{E}[q]=\pi$. Since $J$ is concave, Jensen's inequality gives $\mathbb{E}[J(q)]\le J(\mathbb{E}q)=J(\pi)$.
+\end{proof}
+
+Corollary~\ref{cor:noinfo} provides a baseline that is stronger than the majority classifier reported previously: it is the best \emph{constant action}, which at the reported setting is to always ask rather than to always act.
+
+\subsection{Unknown response probability and application shift}
+
+\begin{proposition}[Minimax-regret clarification]\label{prop:robust}
+Suppose only $\rho\in[\rho_-,\rho_+]$ is known. The policy $a_{\mathrm{MR}}(p)=\arg\min_a\max_{\rho\in[\rho_-,\rho_+]}\{R_a(p;\rho)-J(p;\rho)\}$ minimises worst-case regret pointwise in $p$. Its clarification interval is contained in the clarification interval obtained by plugging in $\rho_+$.
+\end{proposition}
+
+\begin{proof}
+Pointwise minimisation of the worst-case regret over a finite action set is minimax by definition~\cite{savage1951theory}. By Theorem~\ref{thm:regions}, $\ell$ decreases and $u$ increases with $\rho$, so the clarification intervals are nested. For $p$ outside the $\rho_+$ interval, asking is therefore suboptimal for every $\rho\in[\rho_-,\rho_+]$, whereas the binary action selected by the $\rho$-independent threshold $t$ is optimal for every such $\rho$ and has zero worst-case regret. Hence asking is never selected outside the $\rho_+$ interval.
+\end{proof}
+
+\begin{proposition}[Boundaries under label shift]\label{prop:shift}
+Let $q$ be calibrated on a source with prevalence $\pi_s$, and suppose a target application differs only in prevalence $\pi_t$ (label shift). The target-calibrated probability is $q_t=\frac{w_1 q}{w_1 q + w_0(1-q)}$ with $w_1=\pi_t/\pi_s$ and $w_0=(1-\pi_t)/(1-\pi_s)$~\cite{saerens2002adjusting}. A target boundary $b$ therefore corresponds to the source-score boundary $q=\frac{b\,w_0}{w_1(1-b)+w_0 b}$.
+\end{proposition}
+
+\begin{proof}
+Bayes' rule under label shift scales the likelihood ratio by $w_1/w_0$; solving $q_t=b$ for $q$ gives the expression.
+\end{proof}
+
+\subsection{Recording-level conformal risk control}
+
+Theorems~\ref{thm:regions}--\ref{thm:bound} assume known costs. Designers often prefer to specify a tolerable false-intervention rate $\alpha$ instead. Let the assistant intervene (ask or act) when $q\ge\lambda$, and define the false-intervention loss $L(\lambda)=\mathbb{1}[q\ge\lambda,\,Y=0]$, which is non-increasing in $\lambda$. Because examples from the same recording are dependent, we treat recordings as exchangeable units~\cite{dunn2023hierarchical} and apply CRC~\cite{angelopoulos2024crc} to per-recording average losses (Algorithm~\ref{alg:crc}).
+
+\begin{algorithm}[t]
+\caption{Recording-level conformal risk control of false interventions}\label{alg:crc}
+\begin{algorithmic}[1]
+\Require calibration recordings $r=1,\dots,n$ with examples $(q_{ri},y_{ri})$; target $\alpha$
+\For{each candidate $\lambda$ in increasing order}
+\State $\hat L_r(\lambda)\gets \frac{1}{m_r}\sum_i \mathbb{1}[q_{ri}\ge\lambda,\,y_{ri}=0]$ for each recording $r$
+\If{$\frac{n}{n+1}\cdot\frac{1}{n}\sum_r \hat L_r(\lambda)+\frac{1}{n+1}\le\alpha$}
+\State \Return $\hat\lambda=\lambda$
+\EndIf
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+If recordings are exchangeable, the CRC theorem~\cite{angelopoulos2024crc} gives $\mathbb{E}[\hat L_{n+1}(\hat\lambda)]\le\alpha$ for a new recording, i.e.\ the expected per-recording false-intervention rate is controlled. Example-level CRC, which treats every example as exchangeable, does not carry this per-recording interpretation.
+
+%=====================================================================
+\section{Empirical setting}\label{sec:setting}
+
+\subsection{Data and eligibility}
+
+We use GUIDE~\cite{yang2026guide}, which contains 67.5 hours of novice demonstrations across ten applications. A 96-recording cohort was frozen before decoding: the validated 60-recording cohort plus all remaining full recordings and remaining Canva clip recordings. Every asset underwent byte-count, MP4-signature, stream, monotonic-timestamp and full-decode checks. An annotation interval is eligible only if eight distinct chronological timestamps can be decoded inside the original interval and the final timestamp lies within 0.5\,s of the annotated endpoint; labels and timestamps are never altered. Table~\ref{tab:cohort} reports the resulting cohort. Audio and think-aloud transcripts are excluded from all model inputs, and intent is evaluated as the annotated candidate position (A--D) rather than as universal semantic classes.
+
+\begin{table}[t]
+\caption{Verified cohort audit.}\label{tab:cohort}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lr}
+\toprule
+Quantity & Count \\
+\midrule
+Approved media assets (all decoded) & 1,253 \\
+Assets with eligible video streams & 1,231 \\
+Candidate annotation rows & 3,181 \\
+Eligible / excluded rows & 1,918 / 1,263 \\
+Recordings with eligible rows & 95 \\
+Behaviour / intent / help rows & 904 / 573 / 441 \\
+Help rows: no help / help needed & 154 / 287 \\
+Unique cached RGB frames & 14,455 \\
+Full-source eligible / excluded & 1,721 / 0 \\
+Clip-source eligible / excluded & 197 / 1,263 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\subsection{Models and protocol}
+
+Each example contains eight RGB frames with aspect-preserving padding. The compact representation is a $12\times12$ grayscale thumbnail plus RGB means and standard deviations. The pretrained representation is the normalised 768-dimensional output of frozen \texttt{google/siglip-base-patch16-224}~\cite{zhai2023siglip}. Classical models (majority, constant train-fold prior, class-balanced logistic regression and histogram gradient boosting) receive temporal mean, standard deviation, final state and endpoint difference; a GRU and a one-layer, four-head temporal Transformer receive frame sequences with validation early stopping (at most eight epochs).
+
+We use stratified, recording-grouped five-fold cross-validation repeated with seeds 2026--2028. In each outer fold one fold is held out for validation and three folds train the model; no recording crosses training, validation and test within a run. Temperature and policy parameters are fitted on validation predictions only. Recording-bootstrap confidence intervals average seed probabilities per example and resample recordings 1,000 times~\cite{efron1994bootstrap}; paired comparisons use Holm correction~\cite{holm1979simple}. Figure~\ref{fig:arch} summarises the pipeline and highlights the components added in this paper.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_architecture.pdf}
+\caption{IntentLens pipeline. Every predictor receives the same eight-frame visual sequence; calibration and policy parameters use validation predictions only. The decision layer (right) and the analyses listed in red are contributions of this paper.}\label{fig:arch}
+\end{figure}
+
+\subsection{Analyses added in this paper}
+
+The decision analyses in Sections~\ref{sec:noinfo}--\ref{sec:sim} are computed by a single script released with the manuscript. Theorem~\ref{thm:regions} is verified on a 10,001-point probability grid for all 48 tuples of $\cfp\in\{0.5,1,2,4\}$, $\cfn\in\{1,2\}$, $\cq\in\{0.1,0.25,0.5\}$ and $\rho\in\{0.5,0.8\}$. The no-information reanalysis uses the cohort prevalence and the per-model offline costs reported for the IntentLens evaluation. Simulations use a binormal model in which $Y\sim\mathrm{Bernoulli}(\pi)$ with $\pi=0.651$, a score $s=dY+\varepsilon$ with $\varepsilon\sim\mathcal{N}(0,1)$, and exact posterior probabilities; AUROC is $\Phi(d/\sqrt2)$. Miscalibration is induced by temperature and bias transforms of the true log-odds. For risk control, we simulate 95 recordings with Poisson$(441/95)$ examples each, recording-level random effects on both prevalence and score, and a 38/57 calibration/test split of recordings. All simulation seeds are fixed.
+
+%=====================================================================
+\section{Results}\label{sec:results}
+
+\subsection{Predictive performance}
+
+Table~\ref{tab:main} reports compact-feature results. Gradient boosting obtains the largest behaviour (0.189) and intent (0.272) macro-F1, while logistic regression obtains the largest help macro-F1 (0.563). The majority classifier has the highest raw help accuracy (0.651) only because 65.1\% of help rows are positive. After averaging seed probabilities per example, recording-bootstrap 95\% intervals are $[0.179,0.236]$ for gradient-boosting behaviour, $[0.241,0.320]$ for gradient-boosting intent and $[0.510,0.618]$ for logistic-regression help (Fig.~\ref{fig:ci}). Gradient boosting exceeds logistic regression for behaviour (Holm-adjusted bootstrap $p=0.014$), whereas the help difference between the two is not established ($p=0.222$).
+
+\begin{table}[t]
+\caption{Repeated recording-grouped five-fold results with compact features (three seeds). Values are pooled out-of-fold metrics; $\pm$ is the standard deviation across seeds.}\label{tab:main}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llcccc}
+\toprule
+Task & Model & Accuracy & Macro-F1 & ECE & Brier \\
+\midrule
+\multirow{5}{*}{Behaviour} & Majority & .111$\pm$.005 & .056$\pm$.005 & .889$\pm$.005 & 1.778$\pm$.010 \\
+ & Logistic regression & .158$\pm$.009 & .156$\pm$.009 & .328$\pm$.013 & 1.084$\pm$.008 \\
+ & Gradient boosting & \textbf{.198}$\pm$.007 & \textbf{.189}$\pm$.008 & .251$\pm$.009 & .968$\pm$.007 \\
+ & GRU & .121$\pm$.014 & .108$\pm$.017 & \textbf{.035}$\pm$.012 & \textbf{.889}$\pm$.001 \\
+ & Temporal Transformer & .121$\pm$.011 & .112$\pm$.011 & .053$\pm$.009 & .892$\pm$.002 \\
+\midrule
+\multirow{5}{*}{Intent} & Majority & .244$\pm$.025 & .170$\pm$.008 & .756$\pm$.025 & 1.513$\pm$.050 \\
+ & Logistic regression & .248$\pm$.019 & .249$\pm$.019 & .391$\pm$.023 & 1.030$\pm$.030 \\
+ & Gradient boosting & \textbf{.273}$\pm$.018 & \textbf{.272}$\pm$.019 & .284$\pm$.016 & .896$\pm$.006 \\
+ & GRU & .244$\pm$.012 & .237$\pm$.020 & \textbf{.073}$\pm$.011 & \textbf{.761}$\pm$.001 \\
+ & Temporal Transformer & .241$\pm$.021 & .238$\pm$.023 & .090$\pm$.017 & .775$\pm$.006 \\
+\midrule
+\multirow{5}{*}{Help} & Majority & \textbf{.651}$\pm$.000 & .394$\pm$.000 & .349$\pm$.000 & .698$\pm$.000 \\
+ & Logistic regression & .587$\pm$.022 & \textbf{.563}$\pm$.011 & .201$\pm$.002 & .604$\pm$.015 \\
+ & Gradient boosting & .597$\pm$.014 & .523$\pm$.007 & .154$\pm$.003 & .503$\pm$.007 \\
+ & GRU & .612$\pm$.025 & .490$\pm$.014 & \textbf{.036}$\pm$.012 & .478$\pm$.008 \\
+ & Temporal Transformer & .637$\pm$.016 & .465$\pm$.024 & .043$\pm$.011 & \textbf{.465}$\pm$.016 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/v2_macro_f1_ci.png}
+\caption{Macro-F1 with recording-bootstrap 95\% confidence intervals. Dashed lines denote the $1/K$ chance reference.}\label{fig:ci}
+\end{figure}
+
+\subsection{Frozen pretrained features, temporal order and application shift}
+
+The constant train-fold prior is well calibrated in aggregate (10-bin ECE 0.014, 0.033 and 0.003 for behaviour, intent and help) but non-discriminative (macro-F1 0.056, 0.170, 0.394), confirming that calibration cannot replace ranking. Frozen SigLIP raises the best behaviour macro-F1 from 0.189 to 0.233 but changes intent only from 0.272 to 0.275; for help, SigLIP improves gradient boosting from 0.523 to 0.561, while thumbnail logistic regression (0.563) remains the best help model (Table~\ref{tab:features}, Fig.~\ref{fig:features}).
+
+\begin{table}[t]
+\caption{Best macro-F1 by feature set and task.}\label{tab:features}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}llll}
+\toprule
+Task & Features & Best model & Macro-F1 \\
+\midrule
+Behaviour & Thumbnail & Gradient boosting & .189 \\
+Behaviour & SigLIP & Logistic regression & \textbf{.233} \\
+Intent & Thumbnail & Gradient boosting & .272 \\
+Intent & SigLIP & Gradient boosting & \textbf{.275} \\
+Help & Thumbnail & Logistic regression & \textbf{.563} \\
+Help & SigLIP & Gradient boosting & .561 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/v2_feature_sets.png}
+\caption{Best macro-F1 per feature set. Each bar selects the strongest model within the feature set and is descriptive rather than a paired comparison.}\label{fig:features}
+\end{figure}
+
+A matched temporal ablation holds the logistic classifier and folds fixed (Fig.~\ref{fig:temporal}). For SigLIP behaviour, mean pooling (0.235) beats the final frame (0.200), but ordered endpoint statistics (0.232) do not exceed mean pooling; for help, a within-example shuffle (0.562) slightly exceeds ordered features (0.548). Chronological order is therefore not supported as the source of the gains. Leaving one application out lowers performance: thumbnail gradient boosting averages 0.146 (behaviour), 0.240 (intent) and 0.485 (help), and SigLIP logistic regression 0.199, 0.220 and 0.552, with large heterogeneity across applications (Fig.~\ref{fig:app}). Proposition~\ref{prop:shift} quantifies the decision consequence of such heterogeneity in Section~\ref{sec:shift}.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/v2_temporal_ablation.png}
+\caption{Matched temporal ablation for compact and SigLIP features (final frame, mean pooling, ordered endpoint statistics, within-example shuffle). Bars are means and whiskers standard deviations over seeds 2026--2028.}\label{fig:temporal}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/v2_app_heldout.png}
+\caption{Application-held-out macro-F1. Each bar tests an application absent from training.}\label{fig:app}
+\end{figure}
+
+\subsection{Calibration and its decision consequences}
+
+Fold-local temperature scaling sharply reduces the ECE of the overconfident classical models: gradient-boosting help ECE falls from 0.154 to 0.021 and Brier score from 0.503 to 0.463 (Table~\ref{tab:bounds}, Fig.~\ref{fig:reliability}). In contrast, the GRU's ECE rises from 0.036 to 0.058. Ten- and fifteen-bin ECE agree for gradient boosting (0.154) but differ for the constant prior (0.003 versus 0.032), illustrating bin sensitivity~\cite{roelofs2022mitigating}.
+
+Theorem~\ref{thm:bound} translates these numbers into decision terms (Table~\ref{tab:bounds}, last three columns). At the reported cost setting, the raw gradient-boosting probabilities could incur up to 0.462 excess cost per example relative to their own recalibrated version; after temperature scaling the bound falls to 0.063. For the GRU the bound \emph{increases} from 0.108 to 0.174, so temperature scaling should not be adopted for that model. Because binned ECE is a biased estimate of the population quantity~\cite{kumar2019verified,roelofs2022mitigating}, these bounds are indicative; the simulations in Section~\ref{sec:sim} quantify how conservative the bound is.
+
+\begin{table}[t]
+\caption{Help calibration on pooled out-of-fold tests and the implied calibration-to-cost bound (Theorem~\ref{thm:bound}). The bound columns are $(\cfp+\cfn)\times\ece$ at the reported setting ($\cfp=2,\cfn=1$) and at unit costs.}\label{tab:bounds}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccccc}
+\toprule
+ & \multicolumn{2}{c}{ECE} & \multicolumn{2}{c}{Brier} & \multicolumn{3}{c}{Excess-cost bound} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-8}
+Model & raw & scaled & raw & scaled & raw, (2,1) & scaled, (2,1) & scaled, (1,1) \\
+\midrule
+Logistic regression & .201 & .058 & .604 & .495 & .603 & .174 & .116 \\
+Gradient boosting & .154 & \textbf{.021} & .503 & \textbf{.463} & .462 & \textbf{.063} & \textbf{.042} \\
+GRU & .036 & .058 & .478 & .482 & .108 & .174 & .116 \\
+Temporal Transformer & .043 & .043 & .465 & .465 & .129 & .129 & .086 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/v2_reliability.png}
+\caption{Help reliability diagrams before and after validation-fold temperature scaling. Perfect calibration follows the diagonal.}\label{fig:reliability}
+\end{figure}
+
+\subsection{No-information audit of the offline policy}\label{sec:noinfo}
+
+Table~\ref{tab:reanalysis} and Fig.~\ref{fig:noinfo} compare the reported offline policy costs with the no-information baseline of Corollary~\ref{cor:noinfo}. At $\cfp=2,\cfn=1,\cq=0.25,\rho=0.8$ and $\pi=0.651$, the base rate lies inside the clarification interval $(0.313,0.844)$, so the best constant action is to always ask, with expected cost $J(\pi)=0.380$. The previously reported majority baseline (always act, cost 0.698) is therefore a weak reference: it corresponds to $\cfp(1-\pi)=0.698$ exactly and is dominated by a policy that uses no model at all.
+
+Against the correct baseline, logistic regression (0.386), the GRU (0.393) and the temporal Transformer (0.389) are \emph{worse} than always asking, and gradient boosting (0.365) improves on it by only 0.015 (4.0\%). Every model also asks in 95.7--97.2\% of cases, close to the 100\% of the no-information policy. By Corollary~\ref{cor:noinfo}, a perfectly calibrated predictor cannot exceed $J(\pi)$ in expectation; the excess costs of +0.006 to +0.013 therefore signal decision-relevant miscalibration (for example, fold-to-fold variation in temperature) or sampling variation of comparable size. A rough scale for the latter is the standard error of the constant policy's realised cost, $0.2\sqrt{\pi(1-\pi)/441}\approx0.005$ before accounting for recording clustering; a paired recording bootstrap on per-example costs is needed to separate the two explanations.
+
+\begin{table}[t]
+\caption{Reanalysis of the offline act--ask--silent policy at $\cfp=2,\cfn=1,\cq=0.25,\rho=0.8$. Model costs and ask rates are as reported for the IntentLens evaluation; the no-information row and the comparisons are computed here.}\label{tab:reanalysis}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lcccc}
+\toprule
+Policy & Ask rate & Mean cost & $\Delta$ vs.\ $J(\pi)$ & Rel.\ improvement (\%) \\
+\midrule
+No-information (always ask) & 1.000 & 0.380 & 0.000 & 0.0 \\
+Logistic regression & 0.964 & 0.386 & +0.006 & $-1.5$ \\
+Gradient boosting & 0.972 & \textbf{0.365} & $-0.015$ & \textbf{+4.0} \\
+GRU & 0.957 & 0.393 & +0.013 & $-3.4$ \\
+Temporal Transformer & 0.964 & 0.389 & +0.009 & $-2.3$ \\
+Majority (always act) & 0.000 & 0.698 & +0.318 & $-83.6$ \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\textwidth]{figures/fig_reanalysis_noinfo.pdf}
+\caption{Reported offline policy cost against the no-information policy (dashed). Green bars beat the baseline; orange bars do not.}\label{fig:noinfo}
+\end{figure}
+
+How much discrimination would be needed to do substantially better? Fig.~\ref{fig:frontier} plots the expected cost of a \emph{perfectly calibrated} binormal predictor against its AUROC at the same setting. Such a predictor matches the best reported cost (0.365) at an AUROC of only about 0.60; at AUROC 0.70 its cost would be 0.337, and at 0.80 it would be 0.283. The gap between the trained models and this frontier is a quantitative target for future GUI help predictors.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig_cost_frontier.pdf}
+\caption{Expected cost of a perfectly calibrated binormal predictor as a function of AUROC (solid), the no-information policy (dashed) and the reported model costs (dotted). The marker shows the AUROC (about 0.60) at which a calibrated predictor matches the best reported model.}\label{fig:frontier}
+\end{figure}
+
+\subsection{Decision geometry across costs}
+
+The numerical grid reproduces the analytic regions of Theorem~\ref{thm:regions} with zero non-tie mismatches across all 48 tuples. A clarification region exists in 35 of the 48 tuples, and in 29 of them the base rate itself lies inside it, so the no-information policy is to always ask (Table~\ref{tab:grid}; the full grid is in Appendix~\ref{app:grid}). Fig.~\ref{fig:regions} shows representative regions and Fig.~\ref{fig:phase} the existence boundary of Theorem~\ref{thm:regions} in the $(\rho,\cq)$ plane. The reported setting lies well inside the region where asking is useful, which explains why every model asks in more than 95\% of cases. With $\rho=0.5$ and $\cfp=4,\cfn=1,\cq=0.5$, for example, no clarification region exists and the policy collapses to the binary threshold 0.8.
+
+\begin{table}[t]
+\caption{Closed-form decision quantities for $\rho=0.8$ and $\cfn=1$ (Theorem~\ref{thm:regions}). ``Gain'' is the maximum risk reduction from clarification; the last two columns give the no-information action and its cost at $\pi=0.651$.}\label{tab:grid}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}ccccccccc}
+\toprule
+$\rho$ & $\cfp$ & $\cfn$ & $\cq$ & $t$ & Ask interval & Gain & No-info action & $J(\pi)$ \\
+\midrule
+0.8 & 0.5 & 1 & 0.1 & 0.333 & (0.125, 0.750) & 0.167 & ask & 0.135 \\
+0.8 & 0.5 & 1 & 0.25 & 0.333 & (0.312, 0.375) & 0.017 & act & 0.175 \\
+0.8 & 0.5 & 1 & 0.5 & 0.333 & -- & 0.000 & act & 0.175 \\
+0.8 & 1 & 1 & 0.1 & 0.500 & (0.125, 0.875) & 0.300 & ask & 0.170 \\
+0.8 & 1 & 1 & 0.25 & 0.500 & (0.312, 0.688) & 0.150 & ask & 0.320 \\
+0.8 & 1 & 1 & 0.5 & 0.500 & -- & 0.000 & act & 0.349 \\
+0.8 & 2 & 1 & 0.1 & 0.667 & (0.125, 0.938) & 0.433 & ask & 0.230 \\
+0.8 & 2 & 1 & 0.25 & 0.667 & (0.312, 0.844) & 0.283 & ask & 0.380 \\
+0.8 & 2 & 1 & 0.5 & 0.667 & (0.625, 0.688) & 0.033 & ask & 0.630 \\
+0.8 & 4 & 1 & 0.1 & 0.800 & (0.125, 0.969) & 0.540 & ask & 0.230 \\
+0.8 & 4 & 1 & 0.25 & 0.800 & (0.312, 0.922) & 0.390 & ask & 0.380 \\
+0.8 & 4 & 1 & 0.5 & 0.800 & (0.625, 0.844) & 0.140 & ask & 0.630 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_regions.pdf}
+\caption{Minimum-risk action regions for five cost settings. The dotted line marks the cohort base rate $\pi=0.651$.}\label{fig:regions}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_ask_phase.pdf}
+\caption{Existence of a clarification region (Theorem~\ref{thm:regions}). For each $(\cfp,\cfn)$, asking can be optimal only when $\cq$ lies below the curve $\rho\cfp\cfn/(\cfp+\cfn)$. Dotted lines mark the studied $\cq$ values; the star marks the reported setting.}\label{fig:phase}
+\end{figure}
+
+\subsection{Robustness to the unknown response probability}
+
+GUIDE does not observe clarification responses, so $\rho$ is an assumption. Table~\ref{tab:robust} and Fig.~\ref{fig:robust} report the minimax-regret policy of Proposition~\ref{prop:robust} for widening uncertainty intervals at $\cfp=2,\cfn=1,\cq=0.25$. As uncertainty grows, the clarification interval shrinks from $[0.313,0.844]$ (known $\rho=0.8$) to $[0.500,0.750]$ for $\rho\in[0.1,0.9]$, and the worst-case regret of the robust policy (0.200) is below that of plugging in $\rho=0.8$ (0.219). Asking remains the robust choice at the base rate in all four intervals, but the act region expands from 0.844 to 0.750 when $\rho$ is poorly known.
+
+\begin{table}[t]
+\caption{Minimax-regret policy when $\rho$ is only bounded ($\cfp=2,\cfn=1,\cq=0.25$). Regret is the maximum over $p$ of the worst-case regret over $\rho$.}\label{tab:robust}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}cccc}
+\toprule
+$\rho$ interval & Robust ask interval & Robust worst-case regret & Plug-in ($\rho=0.8$) worst-case regret \\
+\midrule
+$[0.8, 0.8]$ & [0.313, 0.844] & 0.000 & 0.000 \\
+$[0.6, 0.9]$ & [0.334, 0.833] & 0.050 & 0.062 \\
+$[0.3, 0.9]$ & [0.417, 0.791] & 0.125 & 0.156 \\
+$[0.1, 0.9]$ & [0.500, 0.750] & 0.200 & 0.219 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_robust_rho.pdf}
+\caption{Minimax-regret action regions for increasingly uncertain response probability. The clarification interval contracts toward the binary threshold as uncertainty grows.}\label{fig:robust}
+\end{figure}
+
+\subsection{Application shift}\label{sec:shift}
+
+Help prevalence differs across applications, and the application-held-out results (Fig.~\ref{fig:app}) show that a single model does not transfer uniformly. Fig.~\ref{fig:shift} applies Proposition~\ref{prop:shift} at the reported setting. If a deployment application has help prevalence 0.30 instead of 0.651, an unadjusted source-calibrated score must exceed 0.664 (not 0.313) before asking is justified, and 0.959 (not 0.844) before acting. At prevalence 0.80 the ask boundary falls to 0.175. Base-rate re-estimation per application is therefore a first-order design requirement, not a refinement.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_prior_shift.pdf}
+\caption{Action boundaries expressed on the source-calibrated score as a function of target-application prevalence (Proposition~\ref{prop:shift}). The dotted line marks the source prevalence.}\label{fig:shift}
+\end{figure}
+
+\subsection{Simulation studies}\label{sec:sim}
+
+\paragraph{Tightness of the calibration-to-cost bound.} Across 858 configurations (three discrimination levels with AUROC 0.64, 0.76 and 0.86; 13 temperatures; 11 bias shifts; binary and three-action policies; 200,000 examples each), the realised excess cost never exceeded $(\cfp+\cfn)\ece$ (0 violations). The largest ratio of excess cost to bound was 0.575 and the median 0.103 (Fig.~\ref{fig:simbound}). The bound is therefore safe but typically loose by an order of magnitude; it is most useful as a worst-case screen for large ECE values such as the 0.154--0.201 of the raw classical models.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sim_bound.pdf}
+\caption{Simulated excess decision cost against true calibration error for binary (left) and three-action (right) policies at the reported costs. The dashed line is the bound of Theorem~\ref{thm:bound}.}\label{fig:simbound}
+\end{figure}
+
+\paragraph{When temperature scaling hurts.} Table~\ref{tab:temperature} and Fig.~\ref{fig:simtemp} fit a temperature on $n$ validation examples (500 replicates each) and evaluate the population ECE. Starting from an overconfident or underconfident model, temperature scaling almost always helps once $n\ge88$, the approximate size of one validation fold in the studied cohort. Starting from an already calibrated model, it worsens ECE in 100\% of replicates for every $n$, by a median of 0.026 at $n=88$. This mechanism is consistent with the empirical GRU result (0.036 to 0.058) and supports selecting calibration maps on held-out evidence rather than applying them automatically.
+
+\begin{table}[t]
+\caption{Simulated effect of validation-fitted temperature scaling on population ECE (500 replicates; AUROC 0.70). $\Delta$ is post-minus-pre ECE; negative values are improvements.}\label{tab:temperature}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lccccc}
+\toprule
+Starting model & $n_{\text{val}}$ & ECE before & Median $\Delta$ & 10--90\% range of $\Delta$ & P(worse) \\
+\midrule
+overconfident & 44 & 0.107 & $-0.070$ & [$-0.101$, $-0.019$] & 0.05 \\
+overconfident & 88 & 0.107 & $-0.081$ & [$-0.103$, $-0.044$] & 0.01 \\
+overconfident & 441 & 0.107 & $-0.095$ & [$-0.105$, $-0.077$] & 0.00 \\
+calibrated & 44 & 0.000 & +0.032 & [+0.006, +0.086] & 1.00 \\
+calibrated & 88 & 0.000 & +0.026 & [+0.006, +0.063] & 1.00 \\
+calibrated & 441 & 0.000 & +0.012 & [+0.002, +0.030] & 1.00 \\
+underconfident & 44 & 0.085 & $-0.048$ & [$-0.076$, +0.008] & 0.12 \\
+underconfident & 88 & 0.085 & $-0.060$ & [$-0.081$, $-0.023$] & 0.03 \\
+underconfident & 441 & 0.085 & $-0.074$ & [$-0.083$, $-0.057$] & 0.00 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_sim_temperature.pdf}
+\caption{Probability that validation-fitted temperature scaling worsens population ECE, by starting calibration and validation size.}\label{fig:simtemp}
+\end{figure}
+
+\paragraph{Risk control of false interventions.} Table~\ref{tab:crc} and Fig.~\ref{fig:simcrc} compare example-level and recording-level CRC over 400 replicates per cell. Both procedures keep the mean recording-averaged false-intervention rate at or below $\alpha$ in the independent and the clustered settings (for example 0.048 and 0.030 at $\alpha=0.05$ with clustering). Recording-level CRC is more conservative: in the clustered setting at $\alpha=0.10$ it lowers the probability that a test split exceeds $\alpha$ from 0.43 to 0.23 and the 90th percentile from 0.143 to 0.123, at the cost of help recall (0.482 versus 0.559). Recording-level calibration thus trades recall for per-recording reliability, which matches the user-facing unit of an assistant deployment.
+
+\begin{table}[t]
+\caption{Simulated conformal risk control of the false-intervention rate (FIR), 95 recordings split 38/57, 400 replicates. FIR is per test split; ``Rec.\ FIR'' averages within recordings first. FIR columns are means over replicates; p90 is the 90th percentile; Recall is help recall.}\label{tab:crc}
+\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}lclccccc}
+\toprule
+Setting & $\alpha$ & Level & FIR & Rec.\ FIR & Rec.\ FIR p90 & P(Rec.\ FIR$>\alpha$) & Recall \\
+\midrule
+i.i.d. & 0.05 & example & 0.048 & 0.048 & 0.078 & 0.42 & 0.447 \\
+i.i.d. & 0.05 & recording & 0.028 & 0.029 & 0.051 & 0.11 & 0.327 \\
+i.i.d. & 0.10 & example & 0.094 & 0.094 & 0.137 & 0.38 & 0.648 \\
+i.i.d. & 0.10 & recording & 0.077 & 0.078 & 0.119 & 0.21 & 0.587 \\
+i.i.d. & 0.20 & example & 0.196 & 0.198 & 0.255 & 0.45 & 0.870 \\
+i.i.d. & 0.20 & recording & 0.180 & 0.181 & 0.237 & 0.34 & 0.843 \\
+clustered & 0.05 & example & 0.048 & 0.048 & 0.077 & 0.41 & 0.357 \\
+clustered & 0.05 & recording & 0.030 & 0.030 & 0.059 & 0.17 & 0.257 \\
+clustered & 0.10 & example & 0.098 & 0.098 & 0.143 & 0.43 & 0.559 \\
+clustered & 0.10 & recording & 0.076 & 0.076 & 0.123 & 0.23 & 0.482 \\
+clustered & 0.20 & example & 0.192 & 0.193 & 0.252 & 0.42 & 0.797 \\
+clustered & 0.20 & recording & 0.174 & 0.175 & 0.237 & 0.27 & 0.761 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_sim_crc.pdf}
+\caption{Realised recording-averaged false-intervention rate against the target $\alpha$ for example-level and recording-level CRC (mean: solid; 90th percentile: dotted).}\label{fig:simcrc}
+\end{figure}
+
+\subsection{Selective prediction and efficiency}
+
+Coverage--risk curves for temperature-scaled help probabilities are not monotone for every model (Fig.~\ref{fig:cov}), confirming that maximum confidence is an imperfect selection statistic. Post-training CPU prediction is inexpensive: logistic regression needs 0.001--0.003\,ms and histogram gradient boosting 0.041--2.434\,ms per example, excluding frame decoding and feature extraction. SigLIP extraction of 14,455 frames required 514\,s on CPU and dominates preprocessing; peak Python-traced prediction memory ranged from 0.59 to 3.37\,MB.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/v2_coverage_risk.png}
+\caption{Coverage--risk curves from temperature-scaled help probabilities.}\label{fig:cov}
+\end{figure}
+
+%=====================================================================
+\section{Discussion}\label{sec:discussion}
+
+\subsection{What the results establish}
+
+\textbf{The right baseline changes the conclusion.} Against the majority baseline, every trained help model appears to roughly halve the offline cost. Against the no-information Bayes policy, which uses the same costs but no model, three of four models are worse and the best is 4.0\% better. Reporting the best constant action, not the majority class, should become standard for proactive-assistance evaluation.
+
+\textbf{Calibration should be judged in cost units.} Theorem~\ref{thm:bound} converts ECE into an upper bound on decision regret. It explains why calibration helped gradient boosting (bound 0.462 to 0.063) and should be rejected for the GRU (0.108 to 0.174), and the simulations show that applying temperature scaling to an already calibrated model is harmful in every replicate.
+
+\textbf{Clarification dominates by assumption, not evidence.} Theorem~\ref{thm:regions} shows that the high ask rates follow from the assumed $\rho$ and $\cq$: at the reported setting, asking is optimal over more than half of the probability range. The minimax analysis shows how quickly this region contracts once $\rho$ is uncertain. Measuring $\rho$ in a user study is therefore a prerequisite for any claim that clarification improves assistance.
+
+\textbf{Per-application base rates matter.} Prior shift can move the ask boundary from 0.313 to 0.664 for an application with lower help prevalence. Combined with the application-held-out degradation, this argues for per-application recalibration and for subgroup-aware calibration~\cite{hebertjohnson2018multicalibration}.
+
+\subsection{Design implications for user-adaptive assistants}
+
+The analysis yields concrete guidance: (i) before deploying a help model, compare its cost to $J(\pi)$ under the intended costs; (ii) check the condition in Theorem~\ref{thm:regions} before building a clarification interface; (iii) select calibration maps by held-out decision cost, not by default; (iv) express tolerance for interruptions as a target false-intervention rate and calibrate thresholds per recording or per user with Algorithm~\ref{alg:crc}; and (v) re-estimate the base rate whenever the assistant is moved to a new application.
+
+\subsection{Threats to validity}
+
+The evaluation is recording-disjoint, but no participant-to-recording map is available, so participant overlap may inflate generalisation. The cohort is annotation-aware rather than a probability sample, and clip attrition (1,263 excluded rows) may remove still-screen planning. Intent labels are candidate positions, not global semantics. OCR could not be executed, so no text-feature claim is made. The no-information reanalysis uses the reported aggregate costs; per-example costs are required for paired recording-bootstrap tests of the small differences in Table~\ref{tab:reanalysis}. Theorem~\ref{thm:bound} uses population ECE, whereas reported ECE is binned. Simulations use a binormal model and synthetic clustering, so their numbers describe mechanisms rather than GUIDE itself. Most importantly, GUIDE labels apparent help need rather than the benefit of an intervention, so offline cost is not a measure of productivity, satisfaction or agency.
+
+\subsection{Future work}
+
+Three studies follow directly. First, release per-example out-of-fold probabilities and run paired recording-bootstrap tests against $J(\pi)$, together with deep ensembles~\cite{lakshminarayanan2017ensembles} and Monte Carlo dropout~\cite{gal2016dropout} on the identical folds. Second, apply recording-level CRC and per-application recalibration to the real predictions. Third, conduct an ethics-approved randomised micro-intervention study that measures $\rho$, the cost of questions and the effect of silence, hints, clarification and direct help on task progress and perceived agency.
+
+%=====================================================================
+\section{Conclusion}\label{sec:conclusion}
+
+Proactive GUI assistance is a decision problem, not a classification problem with a confidence threshold. We derived when clarification can be optimal, bounded the decision cost of miscalibration, provided robust and risk-controlled policies, and applied these tools to a recording-grouped evaluation of GUIDE. The decisive empirical finding is that, under the reported costs, a policy that always asks is as good as or better than three of four trained help models, and only modestly worse than the best. Visual help predictors must therefore be evaluated against the best constant action and in cost units before they can be said to justify interrupting a user.
+
+\backmatter
+
+\bmhead{Acknowledgements}
+The author thanks the GUIDE creators for releasing the benchmark. Generative AI tools (OpenAI Codex and GitHub Copilot) assisted with code, experiment orchestration, figure generation and language editing. The author verified all claims, derivations, numerical results and references and takes full responsibility for the content.
+
+\section*{Declarations}
+
+\begin{itemize}
+\item \textbf{Funding:} [AUTHOR TO CONFIRM].
+\item \textbf{Competing interests:} [AUTHOR TO CONFIRM].
+\item \textbf{Ethics approval and consent to participate:} Not applicable. This study analyses a publicly released benchmark under its access conditions and involves no new human participants.
+\item \textbf{Consent for publication:} Not applicable.
+\item \textbf{Data availability:} GUIDE is available from its publishers under their access conditions. Raw recordings, screenshots, transcripts and restricted annotations are not redistributed.
+\item \textbf{Materials availability:} Not applicable.
+\item \textbf{Code availability:} The analysis code that produces every table and figure introduced in this manuscript is available at \url{https://github.com/haarikaalla/IntentLens} (\texttt{paper/springer/analysis}).
+\item \textbf{Author contribution:} H.A.\ conceived the study, conducted the experiments and analyses, and wrote the manuscript.
+\end{itemize}
+
+\begin{appendices}
+
+\section{Full decision grid}\label{app:grid}
+
+Table~\ref{tab:fullgrid} lists the analytic quantities of Theorem~\ref{thm:regions} for all 48 cost tuples, together with the no-information action and its cost at $\pi=0.651$. The rows with $\rho=0.8$ repeat Table~\ref{tab:grid}.
+
+\begin{table}[h]
+\caption{Complete closed-form decision grid.}\label{tab:fullgrid}
+\scriptsize
+\begin{tabular*}{\textwidth}{@{\extracolsep\fill}ccccccccc}
+\toprule
+$\rho$ & $\cfp$ & $\cfn$ & $\cq$ & $t$ & Ask interval & Gain & No-info action & $J(\pi)$ \\
+\midrule
+0.5 & 0.5 & 1 & 0.1 & 0.333 & (0.200, 0.600) & 0.067 & act & 0.175 \\
+0.5 & 0.5 & 1 & 0.25 & 0.333 & -- & 0.000 & act & 0.175 \\
+0.5 & 0.5 & 1 & 0.5 & 0.333 & -- & 0.000 & act & 0.175 \\
+0.5 & 0.5 & 2 & 0.1 & 0.200 & (0.100, 0.600) & 0.100 & act & 0.175 \\
+0.5 & 0.5 & 2 & 0.25 & 0.200 & -- & 0.000 & act & 0.175 \\
+0.5 & 0.5 & 2 & 0.5 & 0.200 & -- & 0.000 & act & 0.175 \\
+0.5 & 1 & 1 & 0.1 & 0.500 & (0.200, 0.800) & 0.150 & ask & 0.275 \\
+0.5 & 1 & 1 & 0.25 & 0.500 & -- & 0.000 & act & 0.349 \\
+0.5 & 1 & 1 & 0.5 & 0.500 & -- & 0.000 & act & 0.349 \\
+0.5 & 1 & 2 & 0.1 & 0.333 & (0.100, 0.800) & 0.233 & ask & 0.275 \\
+0.5 & 1 & 2 & 0.25 & 0.333 & (0.250, 0.500) & 0.083 & act & 0.349 \\
+0.5 & 1 & 2 & 0.5 & 0.333 & -- & 0.000 & act & 0.349 \\
+0.5 & 2 & 1 & 0.1 & 0.667 & (0.200, 0.900) & 0.233 & ask & 0.425 \\
+0.5 & 2 & 1 & 0.25 & 0.667 & (0.500, 0.750) & 0.083 & ask & 0.575 \\
+0.5 & 2 & 1 & 0.5 & 0.667 & -- & 0.000 & silent & 0.651 \\
+0.5 & 2 & 2 & 0.1 & 0.500 & (0.100, 0.900) & 0.400 & ask & 0.449 \\
+0.5 & 2 & 2 & 0.25 & 0.500 & (0.250, 0.750) & 0.250 & ask & 0.599 \\
+0.5 & 2 & 2 & 0.5 & 0.500 & -- & 0.000 & act & 0.698 \\
+0.5 & 4 & 1 & 0.1 & 0.800 & (0.200, 0.950) & 0.300 & ask & 0.425 \\
+0.5 & 4 & 1 & 0.25 & 0.800 & (0.500, 0.875) & 0.150 & ask & 0.575 \\
+0.5 & 4 & 1 & 0.5 & 0.800 & -- & 0.000 & silent & 0.651 \\
+0.5 & 4 & 2 & 0.1 & 0.667 & (0.100, 0.950) & 0.567 & ask & 0.751 \\
+0.5 & 4 & 2 & 0.25 & 0.667 & (0.250, 0.875) & 0.417 & ask & 0.901 \\
+0.5 & 4 & 2 & 0.5 & 0.667 & (0.500, 0.750) & 0.167 & ask & 1.151 \\
+0.8 & 0.5 & 1 & 0.1 & 0.333 & (0.125, 0.750) & 0.167 & ask & 0.135 \\
+0.8 & 0.5 & 1 & 0.25 & 0.333 & (0.312, 0.375) & 0.017 & act & 0.175 \\
+0.8 & 0.5 & 1 & 0.5 & 0.333 & -- & 0.000 & act & 0.175 \\
+0.8 & 0.5 & 2 & 0.1 & 0.200 & (0.062, 0.750) & 0.220 & ask & 0.135 \\
+0.8 & 0.5 & 2 & 0.25 & 0.200 & (0.156, 0.375) & 0.070 & act & 0.175 \\
+0.8 & 0.5 & 2 & 0.5 & 0.200 & -- & 0.000 & act & 0.175 \\
+0.8 & 1 & 1 & 0.1 & 0.500 & (0.125, 0.875) & 0.300 & ask & 0.170 \\
+0.8 & 1 & 1 & 0.25 & 0.500 & (0.312, 0.688) & 0.150 & ask & 0.320 \\
+0.8 & 1 & 1 & 0.5 & 0.500 & -- & 0.000 & act & 0.349 \\
+0.8 & 1 & 2 & 0.1 & 0.333 & (0.062, 0.875) & 0.433 & ask & 0.170 \\
+0.8 & 1 & 2 & 0.25 & 0.333 & (0.156, 0.688) & 0.283 & ask & 0.320 \\
+0.8 & 1 & 2 & 0.5 & 0.333 & (0.312, 0.375) & 0.033 & act & 0.349 \\
+0.8 & 2 & 1 & 0.1 & 0.667 & (0.125, 0.938) & 0.433 & ask & 0.230 \\
+0.8 & 2 & 1 & 0.25 & 0.667 & (0.312, 0.844) & 0.283 & ask & 0.380 \\
+0.8 & 2 & 1 & 0.5 & 0.667 & (0.625, 0.688) & 0.033 & ask & 0.630 \\
+0.8 & 2 & 2 & 0.1 & 0.500 & (0.062, 0.938) & 0.700 & ask & 0.240 \\
+0.8 & 2 & 2 & 0.25 & 0.500 & (0.156, 0.844) & 0.550 & ask & 0.390 \\
+0.8 & 2 & 2 & 0.5 & 0.500 & (0.312, 0.688) & 0.300 & ask & 0.640 \\
+0.8 & 4 & 1 & 0.1 & 0.800 & (0.125, 0.969) & 0.540 & ask & 0.230 \\
+0.8 & 4 & 1 & 0.25 & 0.800 & (0.312, 0.922) & 0.390 & ask & 0.380 \\
+0.8 & 4 & 1 & 0.5 & 0.800 & (0.625, 0.844) & 0.140 & ask & 0.630 \\
+0.8 & 4 & 2 & 0.1 & 0.667 & (0.062, 0.969) & 0.967 & ask & 0.360 \\
+0.8 & 4 & 2 & 0.25 & 0.667 & (0.156, 0.922) & 0.817 & ask & 0.510 \\
+0.8 & 4 & 2 & 0.5 & 0.667 & (0.312, 0.844) & 0.567 & ask & 0.760 \\
+\botrule
+\end{tabular*}
+\end{table}
+
+\end{appendices}
+
+\bibliography{intentlens}
+
+\end{document}

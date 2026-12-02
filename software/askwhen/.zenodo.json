@@ -1,0 +1,10 @@
+{
+  "title": "askwhen: decision regions, calibration-to-cost bounds, fatigue-aware and conformal policies for proactive assistants",
+  "upload_type": "software",
+  "description": "Python package and reproduction code accompanying the manuscript 'Ask, Act or Stay Silent'. Implements closed-form silent/ask/act regions, the value-of-information decomposition, global and boundary-local calibration-to-cost bounds, recalibration maps, recording/participant-level conformal risk control and Learn-then-Test, fatigue-aware and budgeted clarification policies, and Thompson sampling with partial feedback.",
+  "creators": [{"name": "Alla, Haarika"}],
+  "license": "MIT",
+  "keywords": ["proactive assistance", "calibration", "decision theory", "conformal risk control", "Thompson sampling", "interruption", "user modelling"],
+  "version": "0.1.0",
+  "related_identifiers": [{"identifier": "https://github.com/haarikaalla/IntentLens", "relation": "isSupplementTo", "scheme": "url"}]
+}

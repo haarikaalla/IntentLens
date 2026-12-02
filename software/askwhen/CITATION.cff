@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use askwhen, please cite the software and the accompanying article."
+title: "askwhen: decision regions, calibration-to-cost bounds, fatigue-aware and conformal policies for proactive assistants"
+type: software
+authors:
+  - family-names: "Alla"
+    given-names: "Haarika"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/haarikaalla/IntentLens"
+keywords: [proactive assistance, calibration, decision theory, conformal risk control, Thompson sampling, interruption]
