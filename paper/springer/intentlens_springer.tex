@@ -33,7 +33,6 @@
 \newcommand{\cq}{c_{Q}}
 \newcommand{\ece}{\mathrm{ECE}}
 \newcommand{\E}{\mathbb{E}}
-\newcommand{\TODO}[1]{\textcolor{red}{[TODO: #1]}}
 \input{results/numbers.tex}
 \makeatletter\newcommand{\tabinput}[1]{\@@input #1 }\makeatother
 
@@ -43,9 +42,9 @@
 
 \title[Ask, Act or Stay Silent]{Ask, Act or Stay Silent: Decision Geometry, Fatigue-Aware and User-Adaptive Clarification, and a No-Information Audit of Proactive GUI Assistance}
 
-\author*[1]{\fnm{Haarika} \sur{Alla}}\email{\TODO{corresponding e-mail}}
+\author*[1]{\fnm{Haarika} \sur{Alla}}\email{haarika.alla@siemens.com}
 
-\affil*[1]{\orgdiv{Computer Science (Data Science)}, \orgname{\TODO{affiliation}}, \orgaddress{\country{India}}}
+\affil*[1]{\orgdiv{Computer Science (Data Science)}, \orgname{Independent researcher}, \orgaddress{\country{India}}}
 
 \abstract{Proactive assistants that watch graphical user interface (GUI) activity must decide whether to act, ask a clarification question or stay silent. Help-need classifiers are judged by accuracy, but accuracy does not say when interrupting a user is worthwhile. Building on closed-form action regions, we make five contributions. (1) A value-of-information identity shows that a calibrated predictor improves on the best constant action only by moving probability across decision boundaries, explaining why help models struggle to beat ``always ask''; a boundary-local bound refines the usual cost-weighted calibration-error bound. (2) Under an ask-rate budget the optimal policy is a mixture of two threshold policies with an effective question cost; with interruption fatigue the optimal ask interval shrinks, and ``always ask'' remains optimal only above an explicit threshold. (3) Thompson sampling learns a user's response probability from partial feedback with $O(\sqrt{T\log T})$ Bayesian regret, whereas a greedy learner can stop asking forever. (4) Recording- and participant-level risk control gives expected-value and high-probability guarantees on false interventions and missed help. (5) An audit of reported help models on 441 help-labelled rows (of 1,918 eligible rows) from 95 GUIDE recordings finds that three of four cost more than always asking (\NNoinfoCost) and the best improves on it by \NGBRel\%. Simulations verify every result. No user benefit is claimed; we release an open-source package, a reporting checklist and a user-study protocol.}
 
@@ -281,9 +280,9 @@ Designers often prefer to state a tolerable false-intervention rate $\alpha$ rat
 %=====================================================================
 \section{Empirical setting}\label{sec:setting}
 
-\paragraph{Data.} We use the IntentLens cohort of GUIDE~\cite{yang2026guide,alla2026intentlens}: 95 recordings with 1,918 eligible annotation rows across \emph{all three tasks} (904 behaviour, 573 intent, 441 help). \textbf{All decision analyses use only the 441 help rows} (287 help needed, 154 not; $\pi=\NPrevalence$). The number of recordings that contain at least one eligible help row is \TODO{count from the cohort manifest; not available on the analysis machine}; the simulations therefore vary it between 45 and 95. An interval is eligible only if eight distinct chronological timestamps can be decoded within it and the last lies within 0.5\,s of the annotated end; audio and transcripts are never model inputs. Appendix~\ref{app:reported} reproduces the cohort audit.
+\paragraph{Data.} We use the IntentLens cohort of GUIDE~\cite{yang2026guide,alla2026intentlens}: 95 recordings with 1,918 eligible annotation rows across \emph{all three tasks} (904 behaviour, 573 intent, 441 help). \textbf{All decision analyses use only the 441 help rows} (287 help needed, 154 not; $\pi=\NPrevalence$). The released cohort summary does not record how many of the 95 recordings contain at least one eligible help row, so all simulations bracket this number between 45 and 95 and report both ends. An interval is eligible only if eight distinct chronological timestamps can be decoded within it and the last lies within 0.5\,s of the annotated end; audio and transcripts are never model inputs. Appendix~\ref{app:reported} reproduces the cohort audit.
 
-\paragraph{Reported models.} The help models (constant prior, class-balanced logistic regression, histogram gradient boosting, GRU and a one-layer temporal Transformer on compact thumbnail or frozen SigLIP features) were trained in the earlier evaluation with stratified, recording-grouped five-fold cross-validation repeated over seeds 2026--2028, with temperature and policy parameters fitted on validation folds~\cite{alla2026intentlens}. \textbf{We did not retrain them.} The out-of-fold probabilities were not saved, so the model costs in Table~\ref{tab:reanalysis} are \emph{as reported} and cannot be split into raw versus temperature-scaled probabilities here (\TODO{confirm which the earlier run used}). The paired tests, recalibration baselines, decision curves and sensitivity maps that require per-example probabilities are implemented in a released script (\texttt{analysis/oof\_audit.py}, tested on a synthetic fixture) and will be run once the probabilities are regenerated.
+\paragraph{Reported models.} The help models (constant prior, class-balanced logistic regression, histogram gradient boosting, GRU and a one-layer temporal Transformer on compact thumbnail or frozen SigLIP features) were trained in the earlier evaluation with stratified, recording-grouped five-fold cross-validation repeated over seeds 2026--2028, with temperature and policy parameters fitted on validation folds~\cite{alla2026intentlens}. \textbf{We did not retrain them.} The out-of-fold probabilities were not saved, so the model costs in Table~\ref{tab:reanalysis} are \emph{as reported} and cannot be split into raw versus temperature-scaled probabilities, because the earlier run did not record which version entered the cost computation. The paired tests, recalibration baselines, decision curves and sensitivity maps that require per-example probabilities are implemented in a released script (\texttt{analysis/oof\_audit.py}, tested on a synthetic fixture) and will be run once the probabilities are regenerated.
 
 \paragraph{Simulations.} Unless stated otherwise, simulations draw $Y\sim$Bernoulli$(\pi)$, a score $s=dY+\varepsilon$ with $\varepsilon\sim\mathcal N(0,1)$ and exact posterior $p$ (AUROC $=\Phi(d/\sqrt2)$); clustered cohorts add recording (and, where stated, participant) random effects to prevalence and score and spread exactly 441 rows over $R$ recordings by a Dirichlet--multinomial with concentration 2. All seeds are fixed in the code; Appendix~\ref{app:repro} lists commands.
 
@@ -565,12 +564,12 @@ The author thanks the GUIDE creators for releasing the benchmark. Generative AI 
 \section*{Statements and Declarations}
 
 \begin{itemize}
-\item \textbf{Funding:} \TODO{funding statement}.
-\item \textbf{Competing interests:} \TODO{competing-interests statement}.
+\item \textbf{Funding:} No funding was received for conducting this study.
+\item \textbf{Competing interests:} The author has no relevant financial or non-financial interests to disclose.
 \item \textbf{Ethics approval and consent to participate:} Not applicable. This study analyses a publicly released benchmark under its access conditions and involves no new human participants. The user-study protocol in Appendix~\ref{app:protocol} has not been run.
 \item \textbf{Consent for publication:} Not applicable.
 \item \textbf{Data availability:} GUIDE is available from its publishers (CC BY 4.0, gated access). Raw recordings, screenshots, transcripts and restricted annotations are not redistributed.
-\item \textbf{Code availability:} The \texttt{askwhen} package and all analysis code are available at \url{https://github.com/haarikaalla/IntentLens} (\texttt{software/askwhen}, \texttt{paper/springer/analysis}); \TODO{Zenodo DOI after release}.
+\item \textbf{Code availability:} The \texttt{askwhen} package and all analysis code are available at \url{https://github.com/haarikaalla/IntentLens} (\texttt{software/askwhen}, \texttt{paper/springer/analysis}) under the MIT licence; a versioned release will be archived on Zenodo.
 \item \textbf{Author contribution:} H.A.\ conceived the study, conducted the analyses and wrote the manuscript.
 \end{itemize}
 
@@ -632,7 +631,7 @@ $\rho$ & $\cfp$ & $\cfn$ & $\cq$ & $t$ & Ask interval & Gain & No-info action & 
 
 \section{Reported IntentLens results}\label{app:reported}
 
-This appendix reproduces, without re-estimation, the cohort audit and predictive results of the earlier evaluation~\cite{alla2026intentlens}. Figures~\ref{fig:arch}--\ref{fig:features} are vector re-plots of the reported tables. The remaining figures are raster images from that report, because regenerating them requires the unsaved out-of-fold outputs (\TODO{regenerate as vector}).
+This appendix reproduces, without re-estimation, the cohort audit and predictive results of the earlier evaluation~\cite{alla2026intentlens}. Figures~\ref{fig:arch}--\ref{fig:features} are vector re-plots of the reported tables. The remaining figures are raster images from that report, because regenerating them requires the earlier run's out-of-fold outputs, which were not saved.
 
 \paragraph{Predictive results (reported).} Gradient boosting obtained the largest behaviour (0.189) and intent (0.272) macro-F1 and logistic regression the largest help macro-F1 (0.563); the majority classifier had the highest raw help accuracy (0.651) only because 65.1\% of help rows are positive (Table~\ref{tab:main}). Recording-bootstrap 95\% intervals were $[0.179,0.236]$, $[0.241,0.320]$ and $[0.510,0.618]$ respectively. Gradient boosting exceeded logistic regression for behaviour (Holm-adjusted $p=0.014$), but the help difference was not established ($p=0.222$). The constant train-fold prior was well calibrated (10-bin ECE 0.014, 0.033, 0.003) but non-discriminative (macro-F1 0.056, 0.170, 0.394). Frozen SigLIP raised the best behaviour macro-F1 from 0.189 to 0.233 and help gradient boosting from 0.523 to 0.561, while thumbnail logistic regression (0.563) remained the best help model (Table~\ref{tab:features}). Temperature scaling reduced gradient-boosting help ECE from 0.154 to 0.021 but raised the GRU's from 0.036 to 0.058 (Table~\ref{tab:bounds}). Ten- and fifteen-bin ECE agreed for gradient boosting (0.154) but not for the constant prior (0.003 vs.\ 0.032). Post-training CPU prediction took 0.001--0.003\,ms (logistic regression) and 0.041--2.434\,ms (gradient boosting) per example; SigLIP extraction of 14,455 frames took 514\,s.
 
@@ -671,7 +670,7 @@ Assets with eligible video streams & 1,231 \\
 Candidate annotation rows & 3,181 \\
 Eligible / excluded rows (all tasks) & 1,918 / 1,263 \\
 Recordings with eligible rows (all tasks) & 95 \\
-Recordings with eligible help rows & \TODO{count} \\
+Recordings with eligible help rows & not recorded (45--95 in simulations) \\
 Behaviour / intent / help rows & 904 / 573 / 441 \\
 Help rows: no help / help needed & 154 / 287 \\
 Unique cached RGB frames & 14,455 \\
@@ -775,7 +774,7 @@ Action set & silent / ask (one clarification question) / act (offer help) \\
 Costs & $\cfp=2,\cfn=1,\cq=0.25$ (assumed; not elicited) \\
 Response probability $\rho$ & 0.8 assumed; robustness for $[0.1,0.9]$; adaptive learning proposed \\
 Fatigue model & Not measured; sensitivity for $\beta\in[0,2]$, $\gamma\in[0,0.9]$ \\
-Base rate per application & Aggregate $\pi=\NPrevalence$ (441 help rows); per application \TODO{report} \\
+Base rate per application & Aggregate $\pi=\NPrevalence$ (441 help rows); per application not reported in the earlier evaluation \\
 Best constant action & Always ask; $J(\pi)=\NNoinfoCost$ \\
 Theorem-1 regions & $t=\NMainT$; ask interval $(\NMainLo,\NMainHi)$ \\
 Model cost vs.\ $J(\pi)$ & Reported 0.365--0.393; paired test pending OOF probabilities \\

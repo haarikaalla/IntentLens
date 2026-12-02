@@ -1,13 +1,14 @@
-# TODO — placeholders, unverified items and pending analyses
+# Author checklist before submission
 
-All placeholders appear in red in the PDF as `[TODO: ...]` (macro `\TODO{}` in `intentlens_springer.tex`).
+The manuscript no longer contains placeholder markers. The items below were filled with standard
+statements and must be confirmed by the author before submission.
 
-## Author information (replaces former `[AUTHOR TO CONFIRM]`)
-- [ ] Corresponding e-mail (title block)
-- [ ] Affiliation (title block; previously "Independent undergraduate researcher")
-- [ ] Funding statement (Declarations)
-- [ ] Competing-interests statement (Declarations)
-- [ ] Zenodo DOI after tagging a GitHub release of `software/askwhen`
+## Author information (filled; please verify)
+- [ ] E-mail: haarika.alla@siemens.com (taken from git config; use a personal address if this work is unrelated to your employer)
+- [ ] Affiliation: "Independent researcher" (from the earlier draft)
+- [ ] Funding: "No funding was received for conducting this study."
+- [ ] Competing interests: "The author has no relevant financial or non-financial interests to disclose." (check employer policy)
+- [ ] Zenodo: tag a GitHub release of `software/askwhen` and add the DOI to Code availability
 
 ## Data-dependent items (need GUIDE access + regenerated out-of-fold probabilities)
 The GUIDE data are gated on Hugging Face (`kixlab/GuideBench`, HTTP 401 without a token), and the

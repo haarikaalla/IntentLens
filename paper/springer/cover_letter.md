@@ -8,8 +8,9 @@ The work fits the journal's scope in adaptive user interfaces and agents, user m
 
 All code, an open-source Python package with tests, and a one-command reproduction script are available at https://github.com/haarikaalla/IntentLens. The manuscript builds on the author's earlier IntentLens evaluation (software release); it has not been published or submitted elsewhere.
 
-Suggested reviewers: [TODO: author to provide, with no conflicts of interest].
+Suggested reviewers: to be provided in the submission system.
 
 Sincerely,
 Haarika Alla
-[TODO: affiliation, e-mail]
+Independent researcher, India
+haarika.alla@siemens.com
