@@ -4,7 +4,7 @@ The manuscript no longer contains placeholder markers. The items below were fill
 statements and must be confirmed by the author before submission.
 
 ## Author information (filled; please verify)
-- [ ] E-mail: add your personal address as `\email{...}` after `\sur{Alla}}` in the title block and in `cover_letter.md`
+- [x] E-mail: harikaalla7@gmail.com
 - [ ] Affiliation: "Independent researcher" (from the earlier draft)
 - [ ] Funding: "No funding was received for conducting this study."
 - [ ] Competing interests: "The author has no relevant financial or non-financial interests to disclose." (check employer policy)
