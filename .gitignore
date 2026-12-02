@@ -44,3 +44,4 @@ results/cohort_design/*
 
 # Analysis logs for the manuscript are part of the reproducibility record.
 !paper/springer/analysis/logs/*.log
+*.egg-info/
