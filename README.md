@@ -6,6 +6,10 @@ The [GUIDE decision audit](analysis/guide_decision_audit.py) and
 [Colab notebook](analysis/IntentLens_GUIDE_audit_Colab.ipynb) reproduce the
 checked-in 60-recording cohort findings and provide a paired policy analysis for
 genuine held-out per-row predictions. The current
+[notebook plots](analysis/IntentLens_GUIDE_audit_Colab.ipynb) show measured cohort
+eligibility and label counts, plus an explicitly assumption-based decision sensitivity
+curve. The optional model comparison plot appears only after genuine held-out
+predictions are supplied. The current
 [audit result](results/guide_decision_audit.json) reports 853/1,950 eligible rows,
 181 help rows (68 no-help, 113 help), and failed support gates. Its cost calculation
 is explicitly an assumption-based scenario; no new trained-model or human outcome
