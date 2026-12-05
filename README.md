@@ -1,5 +1,21 @@
 # IntentLens
 
+## Springer draft evidence bridge
+
+The [GUIDE decision audit](analysis/guide_decision_audit.py) and
+[Colab notebook](analysis/IntentLens_GUIDE_audit_Colab.ipynb) reproduce the
+checked-in 60-recording cohort findings and provide a paired policy analysis for
+genuine held-out per-row predictions. The current
+[audit result](results/guide_decision_audit.json) reports 853/1,950 eligible rows,
+181 help rows (68 no-help, 113 help), and failed support gates. Its cost calculation
+is explicitly an assumption-based scenario; no new trained-model or human outcome
+is claimed. The attached Springer draft's separate 441-help-row reported evaluation
+cannot be regenerated from this repository because its per-example predictions are
+not present. See the [study and manuscript bridge](docs/springer_study_bridge.md)
+for the proposed empirical HCI direction and evidence requirements. A
+[participant-level study analysis script](analysis/hci_study_analysis.py) is ready for
+genuine randomized trial data; no participant outcomes are included.
+
 **Agency-aware intervention-value learning for user-aware intelligent interfaces.**
 
 IntentLens investigates when a GUI assistant should offer help, ask a question or stay silent. It combines a reproducible GUIDE data audit with research software for temporal prediction, calibration and explicit decision costs.
