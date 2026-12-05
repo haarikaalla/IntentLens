@@ -16,6 +16,25 @@ def summary(cohort):
     help_counts = {k: sum(s["help"][k] for s in cohort["splits"].values()) for k in ("0", "1")}
     assert sum(tasks.values()) == cohort["accepted_rows"]
     assert sum(help_counts.values()) == tasks["help"]
+    source_rates = {}
+    for source, counts in cohort["source_types"].items():
+        total = counts["accepted"] + counts["excluded"]
+        source_rates[source] = {**counts, "candidate": total,
+                                "eligibility_rate": counts["accepted"] / total}
+    label_rates = {}
+    for label, counts in cohort["class_eligibility"]["help"].items():
+        total = counts["accepted"] + counts["excluded"]
+        label_rates[label] = {**counts, "candidate": total,
+                              "eligibility_rate": counts["accepted"] / total}
+    application_rates = {}
+    for app, counts in cohort["applications"].items():
+        total = counts["accepted"] + counts["excluded"]
+        application_rates[app] = {"accepted": counts["accepted"],
+                                  "excluded": counts["excluded"], "candidate": total,
+                                  "eligibility_rate": counts["accepted"] / total}
+    assert sum(v["candidate"] for v in source_rates.values()) == cohort["candidate_rows"]
+    assert sum(v["accepted"] for v in label_rates.values()) == tasks["help"]
+    assert sum(v["candidate"] for v in application_rates.values()) == cohort["candidate_rows"]
     return {
         "evidence": "measured cohort validation; no model predictions",
         "candidate_rows": cohort["candidate_rows"],
@@ -25,6 +44,10 @@ def summary(cohort):
         "eligible_tasks": tasks,
         "help_label_counts": help_counts,
         "help_prevalence": help_counts["1"] / tasks["help"],
+        "source_eligibility": source_rates,
+        "help_label_eligibility": label_rates,
+        "application_eligibility": application_rates,
+        "support_gate_failures": cohort["support_gate_failures"],
         "support_gates_passed": cohort.get("support_gates_passed", False),
     }
 

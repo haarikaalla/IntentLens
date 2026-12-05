@@ -9,6 +9,16 @@ spec.loader.exec_module(mod)
 
 
 class DecisionAuditTest(unittest.TestCase):
+    def test_checked_in_attrition_denominators(self):
+        import json
+        path = Path(__file__).resolve().parents[1] / "results/cohort60_validation/cohort_summary.json"
+        result = mod.summary(json.loads(path.read_text()))
+        self.assertEqual(result["source_eligibility"]["full"]["candidate"], 682)
+        self.assertEqual(result["source_eligibility"]["clip"]["candidate"], 1268)
+        self.assertEqual(result["help_label_eligibility"]["0"]["candidate"], 169)
+        self.assertEqual(result["help_label_eligibility"]["1"]["candidate"], 286)
+        self.assertFalse(result["support_gates_passed"])
+
     def test_ask_nonresponse_uses_predicted_fallback(self):
         costs = dict(c_fp=2, c_fn=1, c_q=.25, rho=.8)
         self.assertAlmostEqual(mod.realised_cost("ask", 1, costs, .5), .45)

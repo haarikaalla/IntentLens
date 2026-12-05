@@ -15,6 +15,266 @@
       "1": 113
     },
     "help_prevalence": 0.6243093922651933,
+    "source_eligibility": {
+      "full": {
+        "accepted": 682,
+        "excluded": 0,
+        "candidate": 682,
+        "eligibility_rate": 1.0
+      },
+      "clip": {
+        "accepted": 171,
+        "excluded": 1097,
+        "candidate": 1268,
+        "eligibility_rate": 0.13485804416403785
+      }
+    },
+    "help_label_eligibility": {
+      "0": {
+        "accepted": 68,
+        "excluded": 101,
+        "candidate": 169,
+        "eligibility_rate": 0.40236686390532544
+      },
+      "1": {
+        "accepted": 113,
+        "excluded": 173,
+        "candidate": 286,
+        "eligibility_rate": 0.3951048951048951
+      }
+    },
+    "application_eligibility": {
+      "Canva": {
+        "accepted": 27,
+        "excluded": 137,
+        "candidate": 164,
+        "eligibility_rate": 0.16463414634146342
+      },
+      "CapCut": {
+        "accepted": 51,
+        "excluded": 150,
+        "candidate": 201,
+        "eligibility_rate": 0.2537313432835821
+      },
+      "Excel": {
+        "accepted": 52,
+        "excluded": 136,
+        "candidate": 188,
+        "eligibility_rate": 0.2765957446808511
+      },
+      "Figma": {
+        "accepted": 98,
+        "excluded": 94,
+        "candidate": 192,
+        "eligibility_rate": 0.5104166666666666
+      },
+      "GIMP": {
+        "accepted": 93,
+        "excluded": 149,
+        "candidate": 242,
+        "eligibility_rate": 0.384297520661157
+      },
+      "Google_Sheets": {
+        "accepted": 83,
+        "excluded": 60,
+        "candidate": 143,
+        "eligibility_rate": 0.5804195804195804
+      },
+      "Google_Slides": {
+        "accepted": 63,
+        "excluded": 151,
+        "candidate": 214,
+        "eligibility_rate": 0.29439252336448596
+      },
+      "Photoshop": {
+        "accepted": 67,
+        "excluded": 166,
+        "candidate": 233,
+        "eligibility_rate": 0.2875536480686695
+      },
+      "PowerPoint": {
+        "accepted": 177,
+        "excluded": 31,
+        "candidate": 208,
+        "eligibility_rate": 0.8509615384615384
+      },
+      "Premiere_Pro": {
+        "accepted": 142,
+        "excluded": 23,
+        "candidate": 165,
+        "eligibility_rate": 0.8606060606060606
+      }
+    },
+    "support_gate_failures": [
+      [
+        "train",
+        "Task Understanding and Preparation",
+        13,
+        30
+      ],
+      [
+        "train",
+        "Ideation and Planning",
+        17,
+        30
+      ],
+      [
+        "train",
+        "Exploration and Decision-Making",
+        12,
+        30
+      ],
+      [
+        "train",
+        "Performing Actions",
+        12,
+        30
+      ],
+      [
+        "train",
+        "Frustration",
+        11,
+        30
+      ],
+      [
+        "train",
+        "Debugging",
+        14,
+        30
+      ],
+      [
+        "train",
+        "Seeking External Help",
+        17,
+        30
+      ],
+      [
+        "train",
+        "Waiting and Monitoring",
+        5,
+        30
+      ],
+      [
+        "train",
+        "Assessment",
+        11,
+        30
+      ],
+      [
+        "train",
+        "intent",
+        63,
+        80
+      ],
+      [
+        "train",
+        "help_0",
+        18,
+        60
+      ],
+      [
+        "train",
+        "help_1",
+        21,
+        60
+      ],
+      [
+        "train",
+        "help_groups_0",
+        8,
+        10
+      ],
+      [
+        "validation",
+        "help_0",
+        15,
+        20
+      ],
+      [
+        "calibration",
+        "Seeking External Help",
+        3,
+        8
+      ],
+      [
+        "calibration",
+        "help_0",
+        16,
+        30
+      ],
+      [
+        "test",
+        "Task Understanding and Preparation",
+        10,
+        15
+      ],
+      [
+        "test",
+        "Ideation and Planning",
+        13,
+        15
+      ],
+      [
+        "test",
+        "Exploration and Decision-Making",
+        14,
+        15
+      ],
+      [
+        "test",
+        "Frustration",
+        14,
+        15
+      ],
+      [
+        "test",
+        "Debugging",
+        13,
+        15
+      ],
+      [
+        "test",
+        "Waiting and Monitoring",
+        13,
+        15
+      ],
+      [
+        "test",
+        "Assessment",
+        11,
+        15
+      ],
+      [
+        "test",
+        "intent",
+        70,
+        80
+      ],
+      [
+        "test",
+        "help_0",
+        19,
+        50
+      ],
+      [
+        "test",
+        "help_1",
+        29,
+        50
+      ],
+      [
+        "test",
+        "help_groups_0",
+        8,
+        10
+      ],
+      [
+        "test",
+        "help_groups_1",
+        8,
+        10
+      ]
+    ],
     "support_gates_passed": false
   },
   "assumption_scenario": {

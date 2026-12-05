@@ -15,7 +15,14 @@ as if they were the same evaluation.
 ## Current reproducible result
 
 `python analysis/guide_decision_audit.py` regenerates the measured cohort counts,
-eligibility rate, help prevalence and support status from the checked-in summary.
+eligibility rate, help prevalence, source/application/label attrition and support status
+from the checked-in summary. In this targeted candidate cohort, full-recording rows
+were 682/682 eligible (100%), while clip rows were 171/1,268 eligible (13.5%).
+Help labels were similarly retained: 68/169 no-help rows (40.2%) and 113/286
+help-needed rows (39.5%). This is a useful warning about source-dependent selection,
+even though the binary help-label proportions are similar. It is not a release-wide
+media failure rate and does not show that one source *caused* the difference; source,
+recording choice and application are confounded.
 Its JSON output explicitly marks the model decision audit as unrun. These are data
 feasibility results, not assistant effectiveness results.
 
