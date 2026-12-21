@@ -1,5 +1,13 @@
 # IntentLens
 
+## GUIDE policy robustness
+
+The [retrospective robustness analysis](docs/guide_policy_robustness.md) evaluates
+how weighting and application holdout affect estimated decision cost. It provides
+an annotation-only reproduction path, a training-selected constant comparator,
+and aggregate results. This is separate from the visual cohort validation and
+uses no live intervention outcomes.
+
 ## Springer draft evidence bridge
 
 The [GUIDE decision audit](analysis/guide_decision_audit.py) and

@@ -1,0 +1,2 @@
+model,brier,baseline_brier,min_training_prevalence,max_training_prevalence
+time_only,0.21644278373915665,0.22797113820194007,0.6339712918660287,0.6692392502756339
